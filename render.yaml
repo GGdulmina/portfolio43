@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: portfolio-app
+    env: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    region: oregon
+    envVars:
+      - key: PORT
+        value: 8080
