@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+</head>
+<body>
+    <nav th:fragment="navigation" class="nav" id="main-navbar">
+        <div class="nav-inner">
+            <a th:href="@{/}" class="nav-brand" id="brand-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align: middle; margin-right: 6px;">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 17L12 22L22 17" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 12L12 17L22 12" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="logo-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                            <!-- Glowing white/gray theme colors for logo -->
+                            <stop stop-color="#ffffff"/>
+                            <stop offset="1" stop-color="#888888"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span>[D43.deb]</span>
+            </a>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Navigation Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- Nav Links -->
+            <ul class="nav-links" id="nav-links">
+                <li>
+                    <a th:href="@{/}" class="nav-link" th:classappend="${currentPage == 'home'} ? 'active'" id="nav-home">Home</a>
+                </li>
+                <li>
+                    <a th:href="@{/projects}" class="nav-link" th:classappend="${currentPage == 'projects'} ? 'active'" id="nav-projects">Projects</a>
+                </li>
+                <li>
+                    <a th:href="@{/about}" class="nav-link" th:classappend="${currentPage == 'about'} ? 'active'" id="nav-about">About</a>
+                </li>
+                <li>
+                    <a th:href="@{/contact}" class="nav-link" th:classappend="${currentPage == 'contact'} ? 'active'" id="nav-contact">Contact</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+</body>
+</html>
