@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<!--
+  home.html — The main landing page.
+
+  ARCHITECTURE LESSON:
+  Notice th:each="project : ${featuredProjects}"
+  The variable ${featuredProjects} is NOT magic — it was put into
+  the Thymeleaf Model by PageController.java's home() method:
+    model.addAttribute("featuredProjects", projectService.getFeaturedProjects());
+  Thymeleaf reads from the Model, never touches the database directly.
+  Controller → Service → Repository → Model → Template. Always.
+-->
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dulmina Hasith — Aspiring Cybersecurity Engineer portfolio">
+  <title>Dulmina Hasith | Portfolio</title>
+
+  <!-- Single CSS file. No <style> tags anywhere in this HTML. -->
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="page-wrapper">
+
+  <!-- Nav fragment injected here -->
+  <div th:replace="~{fragments/nav :: navigation}"></div>
+
+  <!-- =================== MAIN LAYOUT ====================== -->
+  <main class="layout">
+
+    <!-- ============ LEFT SIDEBAR ========================= -->
+    <aside class="sidebar stagger-children">
+
+      <!-- Profile Card -->
+      <div class="card profile-card">
+        <div class="profile-banner"></div>
+
+        <div class="profile-avatar-wrap">
+          <div class="profile-avatar">
+              <img src="/images/avatar.jpg" alt="Dulmina Hasith">
+          </div>
+        </div>
+
+        <div class="card-body" style="padding-top: 12px;">
+          <h1 class="profile-name">Dulmina Hasith</h1>
+          <p class="profile-title">ASPIRING CYBERSECURITY ENGINEER</p>
+          <p class="profile-location text-dim"><span>&#x1F4CD;</span> Badulla, Sri Lanka · Remote OK</p>
+
+          <div class="mt-md flex items-center justify-between">
+            <div class="status-badge">
+              <span class="status-dot"></span>
+              Open to work
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats row — LinkedIn-style -->
+        <div class="profile-stats">
+          <div class="profile-stat">
+            <span class="profile-stat-value"
+                  th:text="${totalProjects != null ? totalProjects : '0'}">0</span>
+            <span class="profile-stat-label">Projects</span>
+          </div>
+          <div class="profile-stat">
+            <span class="profile-stat-value">2+</span>
+            <span class="profile-stat-label">Years Learning Security</span>
+          </div>
+        </div>
+
+        <!-- Quick actions -->
+        <div class="card-section flex gap-sm" style="flex-wrap: wrap;">
+          <a th:href="@{/contact}" class="btn btn-primary btn-sm" style="flex: 1; justify-content: center;">
+            Contact
+          </a>
+          <a th:href="@{/projects}" class="btn btn-sm" style="flex: 1; justify-content: center;">
+            Projects
+          </a>
+        </div>
+      </div>
+
+      <!-- Sidebar Navigation Card -->
+      <div class="card">
+        <div class="card-body" style="padding: 12px;">
+          <ul class="sidebar-nav">
+            <li>
+              <a th:href="@{/}" class="sidebar-nav-link active">
+                <span class="sidebar-nav-icon">&#x2302;</span>
+                Home
+              </a>
+            </li>
+            <li>
+              <a th:href="@{/about}" class="sidebar-nav-link">
+                <span class="sidebar-nav-icon">&#x25A1;</span>
+                About Me
+              </a>
+            </li>
+            <li>
+              <a th:href="@{/projects}" class="sidebar-nav-link">
+                <span class="sidebar-nav-icon">&#x2630;</span>
+                Projects
+              </a>
+            </li>
+            <li>
+              <a th:href="@{/contact}" class="sidebar-nav-link">
+                <span class="sidebar-nav-icon">&#x2709;</span>
+                Contact
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Social / Connect Card -->
+      <div class="card">
+        <div class="section-header" style="padding: 12px 16px;">
+          <span class="section-title" style="font-size: 1.2rem;">Connect</span>
+        </div>
+        <div class="card-body" style="padding: 8px 12px;">
+          <ul class="social-links">
+            <li>
+              <a href="https://github.com/GGdulmina"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="social-link">
+                <!-- GitHub icon (ASCII-safe) -->
+                <span style="font-size: 1rem;">&#9679;</span>
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/dulmina-hasith-346b28357/"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="social-link">
+                <span style="font-size: 0.85rem; color: #5ba4d4;">in</span>
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <a href="https://wa.me/message/WWI65VCO4QJDL1"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="social-link">
+                <span style="font-size: 1rem;">&#128172;</span>
+                WhatsApp
+              </a>
+            </li>
+            <li>
+              <a href="mailto:dulminahasith43@gmail.com"
+                 class="social-link">
+                <span style="font-size: 1rem;">&#9993;</span>
+                Email
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </aside>
+    <!-- ============ END LEFT SIDEBAR ===================== -->
+
+    <!-- ============ MAIN CONTENT FEED ==================== -->
+    <div class="main-content stagger-children">
+
+      <!-- Hero card — the intro banner -->
+      <div class="card">
+        <div class="hero">
+          <div class="hero-content">
+            <h1 class="hero-title">DULMINA HASITH</h1>
+            <p class="hero-subtitle">Cybersecurity &nbsp;·&nbsp; Penetration Testing &nbsp;·&nbsp; Security Automation</p>
+            <div class="flex items-center justify-content" style="justify-content: center; gap: 12px; flex-wrap: wrap;">
+              <a th:href="@{/projects}" class="btn btn-primary">View Projects</a>
+              <a th:href="@{/contact}" class="btn">Get In Touch</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- About snippet card -->
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">About</h2>
+          <a th:href="@{/about}" class="section-action">See full profile &rarr;</a>
+        </div>
+        <div class="card-body">
+          <p class="text-muted" style="font-size: 0.875rem; line-height: 1.8;">
+            Cybersecurity enthusiast focused on penetration testing, CTF exploitation, and security automation.
+            I build hands-on scripts and writeups through labs, wargames, and real-world inspired security projects.
+            Exploring the intersection of AI and cybersecurity — anomaly detection, threat analysis, and automation.
+          </p>
+          <div class="flex flex-wrap gap-sm mt-md">
+            <span class="label">Python</span>
+            <span class="label">Linux</span>
+            <span class="label">Bash</span>
+            <span class="label">Nmap</span>
+            <span class="label">Wireshark</span>
+            <span class="label">CTF</span>
+            <span class="label">Git</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Projects card -->
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">Featured Projects</h2>
+          <a th:href="@{/projects}" class="section-action">See all &rarr;</a>
+        </div>
+
+        <!--
+          IMPORTANT: th:each="project : ${featuredProjects}"
+          This loop renders one .project-item per Project entity
+          retrieved from the database by ProjectService.getFeaturedProjects().
+          If ${featuredProjects} is empty, the th:if below shows a fallback.
+          Never hardcode project cards in HTML — that defeats the point of Spring Boot.
+        -->
+        <div class="project-grid">
+
+          <!-- Fallback: shown only when no projects exist in DB yet -->
+          <div th:if="${#lists.isEmpty(featuredProjects)}"
+               class="card-body text-muted"
+               style="font-size: 0.8rem;">
+            No featured projects yet. Add some via the H2 console or data.sql.
+          </div>
+
+          <!-- Project items from database -->
+          <div th:each="project : ${featuredProjects}"
+               class="project-item">
+            <div>
+              <h3 class="project-name" th:text="${project.title}">Project Title</h3>
+              <p class="project-desc" th:text="${project.description}">Description here</p>
+              <div class="project-tags">
+                <!--
+                  techStack is stored as "Java, Spring Boot, H2"
+                  We split it on ", " to render each as a tag.
+                  th:each="tag : ${#strings.arraySplit(project.techStack, ',')}"
+                -->
+                <span th:each="tag : ${#strings.arraySplit(project.techStack, ',')}"
+                      class="project-tag"
+                      th:text="${#strings.trim(tag)}">Tag</span>
+              </div>
+            </div>
+            <div class="project-links">
+              <a th:href="${project.githubUrl}"
+                 th:if="${project.githubUrl != null and !project.githubUrl.isEmpty()}"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="project-link">GitHub</a>
+              <a th:href="${project.liveUrl}"
+                 th:if="${project.liveUrl != null and !project.liveUrl.isEmpty()}"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="project-link">Live</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Experience preview card -->
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">Experience</h2>
+          <a th:href="@{/projects#experience}" class="section-action">Full history &rarr;</a>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot">
+              <div class="timeline-dot-circle"></div>
+              <div class="timeline-dot-line"></div>
+            </div>
+            <div class="timeline-body">
+              <p class="timeline-role">IT Lab Assistant</p>
+              <p class="timeline-company">SLIATE (Sri Lanka Institute of Advanced Technological Education) · Part-time</p>
+              <p class="timeline-date">2024 – PRESENT · BADULLA, SRI LANKA</p>
+              <p class="timeline-desc">
+                Maintaining and supporting 30+ computer systems in an academic lab environment.
+                System availability, hardware/software troubleshooting, and basic network support.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot">
+              <div class="timeline-dot-circle"></div>
+              <div class="timeline-dot-line"></div>
+            </div>
+            <div class="timeline-body">
+              <p class="timeline-role">Cybersecurity Trainee</p>
+              <p class="timeline-company">TryHackMe & Hack The Box · Self-directed</p>
+              <p class="timeline-date">2025 – PRESENT</p>
+              <p class="timeline-desc">
+                Structured labs in penetration testing, vulnerability assessment, privilege escalation, 
+                and digital forensics. Completed OverTheWire Bandit wargame series.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <!-- ============ END MAIN CONTENT ==================== -->
+
+  </main>
+
+  <!-- =================== FOOTER ========================= -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <p class="footer-text">&copy; 2026 Dulmina Hasith · Badulla, Sri Lanka · Built with Spring Boot.</p>
+      <div class="footer-links">
+        <a th:href="@{/}" class="footer-link">Home</a>
+        <a th:href="@{/about}" class="footer-link">About</a>
+        <a th:href="@{/contact}" class="footer-link">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS file: functional only (mobile nav toggle) -->
+  <script th:src="@{/js/main.js}"></script>
+
+</body>
+</html>
