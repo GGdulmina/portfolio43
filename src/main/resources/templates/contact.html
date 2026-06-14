@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<!--
+  contact.html — Form page with Spring Boot server-side validation.
+
+  CRITICAL THYMELEAF FORM LESSON:
+  1. th:action="@{/contact}" — always use @{} for form actions
+  2. method="post" — Spring Boot handles POST for form submission
+  3. th:object="${contactForm}" — binds the form to the ContactForm DTO
+     This DTO MUST be added to Model in the GET /contact handler:
+       model.addAttribute("contactForm", new ContactForm());
+  4. th:field="*{name}" — binds the input to contactForm.name field.
+     It sets both the id, name attribute AND populates the value
+     on re-render (after validation fails, user sees what they typed).
+  5. th:errors="*{name}" — shows validation error for that field.
+     Only rendered when @Valid triggers a BindingResult error.
+  6. th:if="${param.success}" — checks URL param ?success=true
+     This is shown after a successful POST/Redirect/GET cycle.
+
+  WHY POST/REDIRECT/GET:
+  After a successful form POST, we redirect to /contact?success=true.
+  If we just returned the view directly, refreshing the page would
+  resubmit the form. The redirect prevents that — it's the industry
+  standard pattern for form handling.
+-->
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Dulmina Hasith</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="page-wrapper">
+
+  <div th:replace="~{fragments/nav :: navigation}"></div>
+
+  <main class="layout-single">
+
+    <!-- Page header -->
+    <div style="padding: var(--sp-xl) 0 var(--sp-lg);">
+      <h1 style="font-family: var(--font-display); font-size: 3rem; color: var(--accent); text-shadow: var(--glow-md); margin-bottom: 8px;">
+        GET IN TOUCH_
+      </h1>
+      <p class="text-muted" style="font-size: 0.85rem; letter-spacing: 0.08em;">
+        Open to work opportunities, collaborations, and conversations.
+      </p>
+    </div>
+
+    <!-- Success message — only shows after redirect with ?success=true -->
+    <div th:if="${param.success}" class="alert-success">
+      &#x2713;&nbsp; Message sent successfully! I'll get back to you soon.
+    </div>
+
+    <!-- Contact layout: form on left, info on right -->
+    <div class="contact-grid">
+
+      <!-- ===== CONTACT FORM ============================= -->
+      <div class="card fade-in">
+        <div class="section-header">
+          <h2 class="section-title">Send a Message</h2>
+        </div>
+        <div class="card-body">
+
+          <!--
+            FORM BINDING:
+            th:object="${contactForm}" tells Thymeleaf this form
+            is bound to the ContactForm DTO object.
+            Every th:field inside uses *{} (shorthand for ${contactForm.field})
+          -->
+          <form th:action="@{/contact}"
+                th:object="${contactForm}"
+                method="post"
+                novalidate>
+
+            <!-- Name field -->
+            <div class="form-group">
+              <label for="name" class="form-label">Full Name</label>
+              <input type="text"
+                     id="name"
+                     th:field="*{name}"
+                     th:class="${#fields.hasErrors('name')} ? 'form-input error' : 'form-input'"
+                     placeholder="Your name"
+                     autocomplete="name">
+              <!--
+                th:errors="*{name}" renders the @NotBlank message from ContactForm.java
+                Only shown when Spring validation fails for this field.
+              -->
+              <span class="field-error"
+                    th:if="${#fields.hasErrors('name')}"
+                    th:errors="*{name}">Name error</span>
+            </div>
+
+            <!-- Email field -->
+            <div class="form-group">
+              <label for="email" class="form-label">Email Address</label>
+              <input type="email"
+                     id="email"
+                     th:field="*{email}"
+                     th:class="${#fields.hasErrors('email')} ? 'form-input error' : 'form-input'"
+                     placeholder="your@email.com"
+                     autocomplete="email">
+              <span class="field-error"
+                    th:if="${#fields.hasErrors('email')}"
+                    th:errors="*{email}">Email error</span>
+            </div>
+
+            <!-- Subject field -->
+            <div class="form-group">
+              <label for="subject" class="form-label">Subject</label>
+              <input type="text"
+                     id="subject"
+                     th:field="*{subject}"
+                     th:class="${#fields.hasErrors('subject')} ? 'form-input error' : 'form-input'"
+                     placeholder="What's this about?">
+              <span class="field-error"
+                    th:if="${#fields.hasErrors('subject')}"
+                    th:errors="*{subject}">Subject error</span>
+            </div>
+
+            <!-- Message field -->
+            <div class="form-group">
+              <label for="message" class="form-label">Message</label>
+              <textarea id="message"
+                        th:field="*{message}"
+                        th:class="${#fields.hasErrors('message')} ? 'form-textarea error' : 'form-textarea'"
+                        placeholder="Tell me what's on your mind..."
+                        rows="5"></textarea>
+              <span class="field-error"
+                    th:if="${#fields.hasErrors('message')}"
+                    th:errors="*{message}">Message error</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+              Send Message &rarr;
+            </button>
+
+          </form>
+
+        </div>
+      </div>
+
+      <!-- ===== CONTACT INFO ============================= -->
+      <div class="flex flex-col gap-sm fade-in" style="animation-delay: 0.1s;">
+
+        <!-- Direct contact card -->
+        <div class="card">
+          <div class="section-header">
+            <h2 class="section-title">Contact Info</h2>
+          </div>
+          <div class="card-body">
+            <div class="contact-info-block">
+
+              <div class="contact-info-item">
+                <span class="contact-info-label">Email</span>
+                <div class="contact-info-value">
+                  <a href="mailto:dulminahasith43@gmail.com">dulminahasith43@gmail.com</a>
+                </div>
+              </div>
+
+              <div class="contact-info-item">
+                <span class="contact-info-label">WhatsApp</span>
+                <div class="contact-info-value">
+                  <a href="https://wa.me/message/WWI65VCO4QJDL1" target="_blank" rel="noopener noreferrer">+94 701 540 194</a>
+                </div>
+              </div>
+
+              <div class="contact-info-item">
+                <span class="contact-info-label">Location</span>
+                <div class="contact-info-value">Badulla, Sri Lanka · Remote OK</div>
+              </div>
+
+              <div class="contact-info-item">
+                <span class="contact-info-label">Availability</span>
+                <div class="flex items-center gap-sm">
+                  <div class="status-dot"></div>
+                  <span class="contact-info-value" style="color: var(--success);">Open to opportunities</span>
+                </div>
+              </div>
+
+              <div class="contact-info-item">
+                <span class="contact-info-label">Response time</span>
+                <div class="contact-info-value">Usually within 24 hours</div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Social card — includes Facebook page prominently -->
+        <div class="card">
+          <div class="section-header">
+            <h2 class="section-title">Find Me</h2>
+          </div>
+          <div class="card-body" style="padding: 12px;">
+
+            <ul class="social-links">
+              <li>
+                <a href="https://github.com/GGdulmina"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="social-link">
+                  <span style="font-size: 1rem;">&#9679;</span>
+                  <div>
+                    <p style="font-size: 0.8rem; margin-bottom: 0;">GitHub</p>
+                    <p style="font-size: 0.7rem; color: var(--text-dim);">github.com/GGdulmina</p>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/in/dulmina-hasith-346b28357/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="social-link">
+                  <span style="font-size: 0.85rem; color: #5ba4d4; font-weight: 600;">in</span>
+                  <div>
+                    <p style="font-size: 0.8rem; margin-bottom: 0;">LinkedIn</p>
+                    <p style="font-size: 0.7rem; color: var(--text-dim);">linkedin.com/in/dulmina-hasith-346b28357</p>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a href="https://wa.me/message/WWI65VCO4QJDL1"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="social-link">
+                  <span style="font-size: 1rem;">&#128172;</span>
+                  <div>
+                    <p style="font-size: 0.8rem; margin-bottom: 0;">WhatsApp</p>
+                    <p style="font-size: 0.7rem; color: var(--text-dim);">+94 701 540 194</p>
+                  </div>
+                </a>
+              </li>
+            </ul>
+
+          </div>
+        </div>
+
+        <!-- Note card -->
+        <div class="card">
+          <div class="card-body">
+            <p class="text-dim" style="font-size: 0.75rem; line-height: 1.7; font-style: italic;">
+              Note: This form is handled server-side by Spring Boot with
+              proper input validation. No third-party form services.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p class="footer-text">&copy; 2026 Dulmina Hasith · Badulla, Sri Lanka · Built with Spring Boot.</p>
+      <div class="footer-links">
+        <a th:href="@{/}" class="footer-link">Home</a>
+        <a th:href="@{/about}" class="footer-link">About</a>
+        <a th:href="@{/projects}" class="footer-link">Projects</a>
+      </div>
+    </div>
+  </footer>
+
+  <script th:src="@{/js/main.js}"></script>
+
+</body>
+</html>
