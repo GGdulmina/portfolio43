@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<!--
+  about.html — Static Thymeleaf template.
+
+  WHY STATIC HERE:
+  This page has no dynamic database data — it's all about YOU,
+  and that doesn't change often. A static Thymeleaf template is
+  perfectly appropriate. The nav fragment is still dynamic because
+  it's shared and uses th:classappend for the active state.
+
+  This is a valid architectural choice — not every page needs a
+  database behind it. Use the database when data changes. Use
+  static templates when content is authored by you.
+-->
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Dulmina Hasith</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="page-wrapper">
+
+  <div th:replace="~{fragments/nav :: navigation}"></div>
+
+  <main class="layout-single">
+
+    <!-- ===== HERO INTRO ================================== -->
+    <div class="about-intro fade-in">
+      <div>
+        <h1 class="about-headline">ABOUT<br>ME_</h1>
+        <p class="about-sub">
+          I'm Dulmina Hasith — a cybersecurity enthusiast from Badulla, Sri Lanka.
+          I focus on penetration testing, CTF exploitation, and building security automation tools.
+          I believe in understanding how systems break before claiming to know how to defend them.
+        </p>
+        <p class="about-sub" style="margin-top: 16px;">
+          When I'm not solving CTF challenges on OverTheWire or TryHackMe, I'm building Python-based 
+          security tools, documenting real exploit workflows, and exploring the intersection of AI 
+          and cybersecurity — anomaly detection, threat analysis, and automation.
+        </p>
+        <div class="flex gap-sm flex-wrap" style="margin-top: 24px;">
+          <a th:href="@{/projects}" class="btn btn-primary">See My Work</a>
+          <a th:href="@{/contact}" class="btn">Contact Me</a>
+          <!--
+            FUTURE: Replace # with your actual CV link.
+            Put cv.pdf in src/main/resources/static/files/
+            Then use: th:href="@{/files/cv.pdf}"
+          -->
+          <a th:href="@{/files/Dulmina_Hasith_CV.pdf}" class="btn" download>Download CV</a>
+        </div>
+      </div>
+
+      <!-- Avatar / photo area -->
+      <div style="display: flex; justify-content: center; align-items: center;">
+        <div class="profile-avatar" style="width: 180px; height: 180px; font-size: 4rem; box-shadow: var(--glow-md);">
+          DH
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CONTENT CARDS ================================ -->
+    <div class="main-content stagger-children">
+
+      <!-- Story card -->
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">My Story</h2>
+        </div>
+        <div class="card-body">
+          <p class="text-muted" style="font-size: 0.875rem; line-height: 1.9;">
+          <p class="text-muted" style="font-size: 0.875rem; line-height: 1.9;">
+            I started with basic Linux system administration and quickly became fascinated with how attackers 
+            think. That curiosity pulled me into CTF wargames — specifically OverTheWire Bandit, which I've 
+            completed in full. Every challenge taught me something concrete: file encoding chains, SSH key 
+            manipulation, privilege escalation techniques, compression analysis.
+          </p>
+          <p class="text-muted" style="font-size: 0.875rem; line-height: 1.9; margin-top: 12px;">
+            Learning security hands-on — not just reading theory — changed how I think about software. 
+            I now build every project with a security mindset: what can go wrong, how can this be exploited, 
+            and how do I detect it happening in real time. SentinelX came directly from that mindset.
+          </p>
+          <p class="text-muted" style="font-size: 0.875rem; line-height: 1.9; margin-top: 12px;">
+            I'm actively looking for internship or junior opportunities in cybersecurity where I can 
+            contribute, learn in a professional environment, and grow toward a security engineering role.
+          </p>
+        </div>
+      </div>
+
+      <!-- What I do card -->
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">What I Do</h2>
+        </div>
+        <div class="card-body">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+
+            <div style="padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-md); transition: all var(--transition);"
+                 onmouseenter="this.style.borderColor='rgba(255,255,255,0.25)'; this.style.background='var(--accent-soft)'"
+                 onmouseleave="this.style.borderColor='var(--border)'; this.style.background='transparent'">
+              <p style="font-family: var(--font-display); font-size: 1.5rem; color: var(--accent); margin-bottom: 8px;">Offense</p>
+              <p class="text-muted" style="font-size: 0.8rem; line-height: 1.7;">
+                Penetration testing methodology, CTF exploitation, enumeration, SSH privilege escalation, 
+                vulnerability assessment in lab environments (TryHackMe, HackTheBox).
+              </p>
+            </div>
+
+            <div style="padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-md); transition: all var(--transition);"
+                 onmouseenter="this.style.borderColor='rgba(255,255,255,0.25)'; this.style.background='var(--accent-soft)'"
+                 onmouseleave="this.style.borderColor='var(--border)'; this.style.background='transparent'">
+              <p style="font-family: var(--font-display); font-size: 1.5rem; color: var(--accent); margin-bottom: 8px;">Defense</p>
+              <p class="text-muted" style="font-size: 0.8rem; line-height: 1.7;">
+                Security monitoring, log analysis and interpretation, anomaly detection, 
+                Wazuh/Fail2Ban lab setup, building real-time intrusion detection tools.
+              </p>
+            </div>
+
+            <div style="padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-md); transition: all var(--transition);"
+                 onmouseenter="this.style.borderColor='rgba(255,255,255,0.25)'; this.style.background='var(--accent-soft)'"
+                 onmouseleave="this.style.borderColor='var(--border)'; this.style.background='transparent'">
+              <p style="font-family: var(--font-display); font-size: 1.5rem; color: var(--accent); margin-bottom: 8px;">Automation</p>
+              <p class="text-muted" style="font-size: 0.8rem; line-height: 1.7;">
+                Python security scripting, Bash automation, Regex-based log parsing, 
+                reconnaissance workflow scripting, Flask API prototyping for security tools.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Skills card from TASK 6 -->
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">Technical Skills</h2>
+        </div>
+        <div class="card-body">
+
+          <!-- Linux & Systems -->
+          <p style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim); margin-bottom: 8px;">Linux & Systems</p>
+          <div class="flex flex-wrap gap-sm" style="margin-bottom: 20px;">
+            <span class="label">Linux CLI</span>
+            <span class="label">SSH Management</span>
+            <span class="label">Bash Scripting</span>
+            <span class="label">System Troubleshooting</span>
+          </div>
+
+          <!-- Cybersecurity -->
+          <p style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim); margin-bottom: 8px;">Cybersecurity</p>
+          <div class="flex flex-wrap gap-sm" style="margin-bottom: 20px;">
+            <span class="label">CTF / Wargames</span>
+            <span class="label">Penetration Testing</span>
+            <span class="label">Enumeration</span>
+            <span class="label">Log Analysis</span>
+            <span class="label">Security Monitoring</span>
+          </div>
+
+          <!-- Tools -->
+          <p style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim); margin-bottom: 8px;">Tools & Platforms</p>
+          <div class="flex flex-wrap gap-sm" style="margin-bottom: 20px;">
+            <span class="label">Nmap</span>
+            <span class="label">Wireshark</span>
+            <span class="label">Wazuh</span>
+            <span class="label">Fail2Ban</span>
+            <span class="label">TryHackMe</span>
+            <span class="label">HackTheBox</span>
+            <span class="label">Git & GitHub</span>
+          </div>
+
+          <!-- Programming -->
+          <p style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim); margin-bottom: 8px;">Programming & Automation</p>
+          <div class="flex flex-wrap gap-sm">
+            <span class="label">Python</span>
+            <span class="label">Bash</span>
+            <span class="label">Flask API</span>
+            <span class="label">Regex</span>
+            <span class="label">Java</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Values / philosophy -->
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">How I Work</h2>
+        </div>
+        <div class="card-body">
+          <div class="flex flex-col gap-sm">
+
+            <div style="display: grid; grid-template-columns: 80px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border);">
+              <p style="font-family: var(--font-display); font-size: 1.3rem; color: var(--text-muted);">LEARN</p>
+              <p class="text-muted" style="font-size: 0.85rem; line-height: 1.7;">
+                I build tools to understand attacks, not the other way around. Every project exists because 
+                it taught me something I couldn't learn from reading alone.
+              </p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 80px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border);">
+              <p style="font-family: var(--font-display); font-size: 1.3rem; color: var(--text-muted);">DOCUMENT</p>
+              <p class="text-muted" style="font-size: 0.85rem; line-height: 1.7;">
+                Writeups matter. Documenting exploits and CTF solutions forces me to truly understand what I 
+                did — not just copy commands. My CTF repo exists entirely because of this principle.
+              </p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 80px 1fr; gap: 16px; padding: 12px 0;">
+              <p style="font-family: var(--font-display); font-size: 1.3rem; color: var(--text-muted);">BUILD</p>
+              <p class="text-muted" style="font-size: 0.85rem; line-height: 1.7;">
+                SentinelX is a working tool, not a concept. Real detection logic, real log parsing, real GUI. 
+                If I can't build it, I don't understand it well enough yet.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Facts / quick profile -->
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">Quick Profile</h2>
+        </div>
+        <div class="card-body">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+
+            <div style="padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-md);">
+              <p class="text-dim" style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em;">Location</p>
+              <p class="text-muted" style="font-size: 0.85rem; margin-top: 4px;">Badulla, Sri Lanka</p>
+            </div>
+
+            <div style="padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-md);">
+              <p class="text-dim" style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em;">Availability</p>
+              <p style="font-size: 0.85rem; margin-top: 4px; color: var(--success);">Open to opportunities</p>
+            </div>
+
+            <div style="padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-md);">
+              <p class="text-dim" style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em;">Preferred Role</p>
+              <p class="text-muted" style="font-size: 0.85rem; margin-top: 4px;">Cybersecurity / Security Engineering</p>
+            </div>
+
+            <div style="padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-md);">
+              <p class="text-dim" style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em;">Stack</p>
+              <p class="text-muted" style="font-size: 0.85rem; margin-top: 4px;">Python · Linux · Bash</p>
+            </div>
+
+            <div style="padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-md);">
+              <p class="text-dim" style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em;">OS</p>
+              <p class="text-muted" style="font-size: 0.85rem; margin-top: 4px;">Kali Linux / Ubuntu</p>
+            </div>
+
+            <div style="padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-md);">
+              <p class="text-dim" style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em;">Languages</p>
+              <p class="text-muted" style="font-size: 0.85rem; margin-top: 4px;">Sinhala · English</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Connect section -->
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">Find Me Online</h2>
+        </div>
+        <div class="card-body">
+          <div class="flex flex-col gap-sm">
+            <a href="https://github.com/GGdulmina" target="_blank" rel="noopener noreferrer"
+               class="social-link" style="border: 1px solid var(--border); border-radius: var(--radius-md);">
+              <span style="font-size: 1rem; color: var(--text-muted);">&#9679;</span>
+              <span>github.com/GGdulmina</span>
+            </a>
+            <a href="https://www.linkedin.com/in/dulmina-hasith-346b28357/" target="_blank" rel="noopener noreferrer"
+               class="social-link" style="border: 1px solid var(--border); border-radius: var(--radius-md);">
+              <span style="font-size: 0.85rem; color: #5ba4d4; font-weight: 600;">in</span>
+              <span>linkedin.com/in/dulmina-hasith-346b28357</span>
+            </a>
+            <a href="mailto:dulminahasith43@gmail.com"
+               class="social-link" style="border: 1px solid var(--border); border-radius: var(--radius-md);">
+              <span style="font-size: 1rem;">&#9993;</span>
+              <span>dulminahasith43@gmail.com</span>
+            </a>
+            <a href="https://wa.me/message/WWI65VCO4QJDL1" target="_blank" rel="noopener noreferrer"
+               class="social-link" style="border: 1px solid var(--border); border-radius: var(--radius-md);">
+              <span style="font-size: 1rem;">&#128172;</span>
+              <span>WhatsApp: +94 701 540 194</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p class="footer-text">&copy; 2026 Dulmina Hasith · Badulla, Sri Lanka · Built with Spring Boot.</p>
+      <div class="footer-links">
+        <a th:href="@{/}" class="footer-link">Home</a>
+        <a th:href="@{/projects}" class="footer-link">Projects</a>
+        <a th:href="@{/contact}" class="footer-link">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script th:src="@{/js/main.js}"></script>
+
+</body>
+</html>
