@@ -79,4 +79,12 @@ public class PageController {
             "Thank you, " + contactForm.getName() + "! Your message has been received.");
         return "redirect:/contact";
     }
+
+    @GetMapping("/login")
+    public String login() {
+        // Spring Security handles the POST to /login automatically via
+        // loginProcessingUrl("/login") in SecurityConfig.
+        // This method only handles the GET — showing the login form.
+        return "login";
+    }
 }
