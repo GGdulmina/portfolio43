@@ -31,7 +31,8 @@ public class PageControllerTest {
         mockMvc.perform(get("/"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("home"))
-                .andExpect(model().attributeExists("projects"));
+                .andExpect(model().attributeExists("featuredProjects"))
+                .andExpect(model().attributeExists("totalProjects"));
     }
 
     @Test
