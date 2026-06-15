@@ -1,6 +1,9 @@
 package com.dulmina.portfolio.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.Pattern;
 
 @Entity
 @Table(name = "projects")
@@ -10,15 +13,25 @@ public class Project {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "Title is required")
+    @Size(max = 100, message = "Title must be 100 characters or less")
     @Column(nullable = false)
     private String title;
 
+    @NotBlank(message = "Description is required")
+    @Size(max = 1000, message = "Description must be 1000 characters or less")
     @Column(nullable = false, length = 1000)
     private String description;
 
+    @Size(max = 300, message = "Tech stack must be 300 characters or less")
     private String techStack;
+
+    @Pattern(regexp = "^(https?://.*)?$", message = "GitHub URL must be a valid URL starting with http:// or https://")
     private String githubUrl;
+
+    @Pattern(regexp = "^(https?://.*)?$", message = "Live URL must be a valid URL starting with http:// or https://")
     private String liveUrl;
+
     private boolean featured;
 
     // Constructors
