@@ -34,6 +34,12 @@ public class Project {
 
     private boolean featured;
 
+    @Size(max = 100, message = "Certificate name must be 100 characters or less")
+    private String certificateName;
+
+    @Pattern(regexp = "^(https?://.*)?$", message = "Certificate URL must be a valid URL starting with http:// or https://")
+    private String certificateUrl;
+
     // Constructors
     public Project() {
     }
@@ -102,5 +108,21 @@ public class Project {
 
     public void setFeatured(boolean featured) {
         this.featured = featured;
+    }
+
+    public String getCertificateName() {
+        return certificateName;
+    }
+
+    public void setCertificateName(String certificateName) {
+        this.certificateName = certificateName;
+    }
+
+    public String getCertificateUrl() {
+        return certificateUrl;
+    }
+
+    public void setCertificateUrl(String certificateUrl) {
+        this.certificateUrl = certificateUrl;
     }
 }

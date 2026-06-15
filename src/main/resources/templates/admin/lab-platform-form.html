@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${pageTitle + ' | Admin'}">Lab Platform Form | Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="page-wrapper">
+
+<nav style="padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border);">
+    <a th:href="@{/admin/dashboard}" style="font-family: var(--font-display); font-size: 0.95rem; text-decoration: none;">[D43.deb] Admin</a>
+    <a th:href="@{/admin/lab-platforms}" class="btn btn-sm">← Back to Labs</a>
+</nav>
+
+<main style="max-width: 640px; margin: 40px auto; padding: 0 24px;">
+
+    <h1 style="font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 24px;"
+        th:text="${pageTitle}">Form</h1>
+
+    <form th:action="${formAction}" th:object="${labPlatform}" method="post" class="card">
+        <div class="card-body" style="display: flex; flex-direction: column; gap: 16px;">
+
+            <div class="form-group">
+                <label class="form-label" for="name">Platform Name <span style="color: #ef4444;">*</span></label>
+                <input type="text" id="name" th:field="*{name}"
+                       class="form-input" placeholder="e.g. TryHackMe, HackTheBox, OverTheWire, PortSwigger Labs">
+                <p th:if="${#fields.hasErrors('name')}" th:errors="*{name}"
+                   style="color: #ef4444; font-size: 0.78rem; margin-top: 4px;"></p>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="profileUrl">Public Profile URL <span style="color: #ef4444;">*</span></label>
+                <input type="url" id="profileUrl" th:field="*{profileUrl}"
+                       class="form-input" placeholder="https://tryhackme.com/p/yourusername">
+                <p style="font-size: 0.75rem; color: var(--text-dim); margin-top: 4px;">
+                    Ensure this link points to a public, non-sensitive page. Do NOT link to private endpoints.
+                </p>
+                <p th:if="${#fields.hasErrors('profileUrl')}" th:errors="*{profileUrl}"
+                   style="color: #ef4444; font-size: 0.78rem; margin-top: 4px;"></p>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="progress">Progress / Rank / Status <span style="color: #ef4444;">*</span></label>
+                <input type="text" id="progress" th:field="*{progress}"
+                       class="form-input" placeholder="e.g. Top 5% · Rank: Hacker, or Bandit Level 34 Completed">
+                <p th:if="${#fields.hasErrors('progress')}" th:errors="*{progress}"
+                   style="color: #ef4444; font-size: 0.78rem; margin-top: 4px;"></p>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="iconClass">Devicon Icon Class</label>
+                <input type="text" id="iconClass" th:field="*{iconClass}"
+                       class="form-input" placeholder="e.g. devicon-linux-plain">
+                <p style="font-size: 0.75rem; color: var(--text-dim); margin-top: 4px;">
+                    Find classes at <a href="https://devicon.dev/" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">devicon.dev</a> (e.g. devicon-linux-plain, devicon-chrome-plain, devicon-ssh-original)
+                </p>
+                <p th:if="${#fields.hasErrors('iconClass')}" th:errors="*{iconClass}"
+                   style="color: #ef4444; font-size: 0.78rem; margin-top: 4px;"></p>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top: 8px;">Save Lab Platform</button>
+        </div>
+    </form>
+
+</main>
+</body>
+</html>

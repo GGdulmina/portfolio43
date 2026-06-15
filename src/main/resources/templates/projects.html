@@ -23,6 +23,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects | Dulmina Hasith</title>
   <link rel="stylesheet" th:href="@{/css/style.css}">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 </head>
 
 <body class="page-wrapper">
@@ -82,7 +83,7 @@
             <div class="divider"></div>
             <div class="flex justify-between items-center">
               <span class="text-muted" style="font-size: 0.8rem;">Stack</span>
-              <span class="label" style="font-size: 0.6rem;">Python &middot; Linux &middot; Bash</span>
+              <span class="label" style="font-size: 0.6rem;">Python &middot; Linux &middot; Bash &middot; Java</span>
             </div>
           </div>
         </div>
@@ -157,6 +158,14 @@
                    target="_blank"
                    rel="noopener noreferrer"
                    class="project-link">Live &nearr;</a>
+                <a th:href="${project.certificateUrl}"
+                   th:if="${project.certificateUrl != null and !project.certificateUrl.isEmpty()}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="project-link"
+                   th:title="${project.certificateName}">
+                   <span th:text="${project.certificateName != null and !project.certificateName.isEmpty() ? project.certificateName : 'Certificate'}">Certificate</span> &nearr;
+                </a>
               </div>
             </div>
 
@@ -231,64 +240,23 @@
             <h2 class="section-title">Experience</h2>
           </div>
 
-          <div class="timeline">
+          <div th:if="${#lists.isEmpty(experiences)}" class="card-body" style="color: var(--text-dim); text-align: center;">
+            No work experience added yet.
+          </div>
 
-            <!-- Entry 1 — Security Projects Developer -->
-            <div class="timeline-item">
-              <div class="timeline-dot"><div class="timeline-dot-circle"></div><div class="timeline-dot-line"></div></div>
+          <div class="timeline" th:if="${!#lists.isEmpty(experiences)}">
+            <div th:each="experience : ${experiences}" class="timeline-item">
+              <div class="timeline-dot">
+                <div class="timeline-dot-circle"></div>
+                <div class="timeline-dot-line"></div>
+              </div>
               <div class="timeline-body">
-                <p class="timeline-role">Security Projects Developer</p>
-                <p class="timeline-company">Personal & GitHub Projects</p>
-                <p class="timeline-date">2026 – PRESENT</p>
-                <p class="timeline-desc">
-                  Developing SentinelX — a Linux-based real-time intrusion detection and log monitoring tool 
-                  with automated log parsing, anomaly detection, and a clean GUI interface.
-                </p>
+                <p class="timeline-role" th:text="${experience.role}">Role</p>
+                <p class="timeline-company" th:text="${experience.company}">Company</p>
+                <p class="timeline-date" th:text="${experience.duration}">Duration</p>
+                <p class="timeline-desc" th:text="${experience.description}">Description</p>
               </div>
             </div>
-
-            <!-- Entry 2 — Cybersecurity Trainee -->
-            <div class="timeline-item">
-              <div class="timeline-dot"><div class="timeline-dot-circle"></div><div class="timeline-dot-line"></div></div>
-              <div class="timeline-body">
-                <p class="timeline-role">Cybersecurity Trainee</p>
-                <p class="timeline-company">TryHackMe & Hack The Box · Self-directed</p>
-                <p class="timeline-date">2025 – PRESENT</p>
-                <p class="timeline-desc">
-                  Structured hands-on labs in penetration testing, vulnerability assessment, privilege escalation, 
-                  and digital forensics. Python and Bash recon automation. Completed OverTheWire Bandit wargame series.
-                </p>
-              </div>
-            </div>
-
-            <!-- Entry 3 — SLIATE IT Lab Assistant -->
-            <div class="timeline-item">
-              <div class="timeline-dot"><div class="timeline-dot-circle"></div><div class="timeline-dot-line"></div></div>
-              <div class="timeline-body">
-                <p class="timeline-role">IT Lab Assistant</p>
-                <p class="timeline-company">SLIATE (Sri Lanka Institute of Advanced Technological Education) · Badulla</p>
-                <p class="timeline-date">2024 – PRESENT</p>
-                <p class="timeline-desc">
-                  Responsible for maintaining 30+ computer systems in a structured academic lab. 
-                  System availability, hardware/software troubleshooting, user support, and basic network support.
-                </p>
-              </div>
-            </div>
-
-            <!-- Entry 4 — Dharmapala Maha Vidyalaya -->
-            <div class="timeline-item">
-              <div class="timeline-dot"><div class="timeline-dot-circle"></div></div>
-              <div class="timeline-body">
-                <p class="timeline-role">IT Lab Assistant</p>
-                <p class="timeline-company">B/Dharmapala Maha Vidyalaya · Bandarawela</p>
-                <p class="timeline-date">2019 – 2022</p>
-                <p class="timeline-desc">
-                  Supported daily ICT lab operations including system setup, maintenance, and student 
-                  assistance. Troubleshot hardware/software issues and ensured smooth lab functionality.
-                </p>
-              </div>
-            </div>
-
           </div>
         </div>
       </section>
@@ -300,96 +268,26 @@
             <h2 class="section-title">Skills</h2>
           </div>
 
-          <div class="skills-grid">
+          <div th:if="${#lists.isEmpty(skills)}" class="card-body" style="color: var(--text-dim); text-align: center;">
+            No skills added yet.
+          </div>
 
-            <div class="skill-item">
-              <span class="skill-name">Linux CLI &amp; Ops</span>
-              <div class="skill-level">
-                <div class="skill-level-fill" style="width: 80%;"></div>
+          <div class="skills-billboard" th:if="${!#lists.isEmpty(skills)}">
+            <div class="skill-track">
+              <!-- Original List -->
+              <div th:each="skill : ${skills}" class="skill-badge">
+                <i th:if="${skill.iconClass != null and !skill.iconClass.isEmpty()}" th:class="${skill.iconClass}"></i>
+                <span th:text="${skill.name}">Skill</span>
+              </div>
+              <!-- Duplicate List for continuous loop animation -->
+              <div th:each="skill : ${skills}" class="skill-badge">
+                <i th:if="${skill.iconClass != null and !skill.iconClass.isEmpty()}" th:class="${skill.iconClass}"></i>
+                <span th:text="${skill.name}">Skill</span>
               </div>
             </div>
-
-            <div class="skill-item">
-              <span class="skill-name">SSH &amp; Remote Mgmt</span>
-              <div class="skill-level">
-                <div class="skill-level-fill" style="width: 80%;"></div>
-              </div>
-            </div>
-
-            <div class="skill-item">
-              <span class="skill-name">CTF Problem Solving</span>
-              <div class="skill-level">
-                <div class="skill-level-fill" style="width: 80%;"></div>
-              </div>
-            </div>
-
-            <div class="skill-item">
-              <span class="skill-name">Python for Security</span>
-              <div class="skill-level">
-                <div class="skill-level-fill" style="width: 75%;"></div>
-              </div>
-            </div>
-
-            <div class="skill-item">
-              <span class="skill-name">Nmap &amp; Wireshark</span>
-              <div class="skill-level">
-                <div class="skill-level-fill" style="width: 75%;"></div>
-              </div>
-            </div>
-
-            <div class="skill-item">
-              <span class="skill-name">Git &amp; GitHub Workflow</span>
-              <div class="skill-level">
-                <div class="skill-level-fill" style="width: 75%;"></div>
-              </div>
-            </div>
-
-            <div class="skill-item">
-              <span class="skill-name">Lab Enumeration</span>
-              <div class="skill-level">
-                <div class="skill-level-fill" style="width: 75%;"></div>
-              </div>
-            </div>
-
-            <div class="skill-item">
-              <span class="skill-name">Security Monitoring</span>
-              <div class="skill-level">
-                <div class="skill-level-fill" style="width: 70%;"></div>
-              </div>
-            </div>
-
-            <div class="skill-item">
-              <span class="skill-name">Bash Scripting</span>
-              <div class="skill-level">
-                <div class="skill-level-fill" style="width: 60%;"></div>
-              </div>
-            </div>
-
-            <div class="skill-item">
-              <span class="skill-name">Log Analysis</span>
-              <div class="skill-level">
-                <div class="skill-level-fill" style="width: 60%;"></div>
-              </div>
-            </div>
-
-            <div class="skill-item">
-              <span class="skill-name">Wazuh &amp; Fail2Ban</span>
-              <div class="skill-level">
-                <div class="skill-level-fill" style="width: 55%;"></div>
-              </div>
-            </div>
-
-            <div class="skill-item">
-              <span class="skill-name">Flask API Prototyping</span>
-              <div class="skill-level">
-                <div class="skill-level-fill" style="width: 50%;"></div>
-              </div>
-            </div>
-
           </div>
         </div>
       </section>
-
     </div>
     <!-- ============ END MAIN CONTENT ==================== -->
 
@@ -397,7 +295,7 @@
 
   <footer class="footer">
     <div class="footer-inner">
-      <p class="footer-text">&copy; 2026 Dulmina Hasith · Badulla, Sri Lanka · Built with Spring Boot.</p>
+      <p class="footer-text">&copy; 2026 Dulmina Hasith · Badulla, Sri Lanka · Built with Spring Boot.<i class="devicon-spring-original colored"></i></p>
       <div class="footer-links">
         <a th:href="@{/}" class="footer-link">Home</a>
         <a th:href="@{/about}" class="footer-link">About</a>

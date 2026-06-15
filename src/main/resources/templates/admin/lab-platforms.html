@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Labs | Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+</head>
+<body class="page-wrapper">
+
+<nav style="padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border);">
+    <a th:href="@{/admin/dashboard}" style="font-family: var(--font-display); font-size: 0.95rem; text-decoration: none;">[D43.deb] Admin</a>
+    <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+        <a th:href="@{/admin/projects}" class="btn btn-sm">Projects</a>
+        <a th:href="@{/admin/academics}" class="btn btn-sm">Academics</a>
+        <a th:href="@{/admin/experiences}" class="btn btn-sm">Experience</a>
+        <a th:href="@{/admin/skills}" class="btn btn-sm">Skills</a>
+        <a th:href="@{/admin/certificates}" class="btn btn-sm">Certificates</a>
+        <a th:href="@{/admin/lab-platforms}" class="btn btn-sm" style="border-color: var(--accent);">Labs</a>
+        <a th:href="@{/}" class="btn btn-sm">View Portfolio</a>
+        <form th:action="@{/logout}" method="post" style="margin: 0;">
+            <button type="submit" class="btn btn-sm">Logout</button>
+        </form>
+    </div>
+</nav>
+
+<main style="max-width: 900px; margin: 40px auto; padding: 0 24px;">
+
+    <div th:if="${successMessage}" class="success-alert"
+         style="background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); color: #22c55e; padding: 10px 14px; border-radius: 6px; margin-bottom: 20px;"
+         th:text="${successMessage}"></div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+        <h1 style="font-family: var(--font-display); font-size: 1.5rem;">Learning Labs</h1>
+        <a th:href="@{/admin/lab-platforms/new}" class="btn btn-primary btn-sm">+ Add Lab Platform</a>
+    </div>
+
+    <div th:if="${#lists.isEmpty(labPlatforms)}" class="card">
+        <div class="card-body" style="color: var(--text-dim);">No lab platforms yet. Add your first one.</div>
+    </div>
+
+    <div th:each="platform : ${labPlatforms}" class="card" style="margin-bottom: 12px;">
+        <div class="card-body" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <div style="font-size: 1.8rem; width: 40px; text-align: center; color: var(--accent);">
+                    <i th:if="${platform.iconClass != null and !platform.iconClass.isEmpty()}" th:class="${platform.iconClass}"></i>
+                    <!-- Fallback if iconClass is empty -->
+                    <i th:if="${platform.iconClass == null or platform.iconClass.isEmpty()}" class="devicon-chrome-plain"></i>
+                </div>
+                <div>
+                    <span style="font-size: 0.95rem; font-weight: 500;" th:text="${platform.name}">Platform Name</span>
+                    <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap;">
+                        <span style="font-size: 0.75rem; color: var(--text-dim);" th:text="${platform.progress}">Progress / Rank</span>
+                        <a th:if="${platform.profileUrl != null and !platform.profileUrl.isEmpty()}"
+                           th:href="${platform.profileUrl}" target="_blank" rel="noopener noreferrer"
+                           style="font-size: 0.75rem; color: var(--accent); text-decoration: none; border-bottom: 1px dashed var(--accent);">Public Profile</a>
+                    </div>
+                </div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <a th:href="@{/admin/lab-platforms/edit/{id}(id=${platform.id})}"
+                   class="btn btn-sm">Edit</a>
+                <form th:action="@{/admin/lab-platforms/delete/{id}(id=${platform.id})}"
+                      method="post" style="margin: 0;"
+                      onsubmit="return confirm('Delete this lab platform? This cannot be undone.');">
+                    <button type="submit" class="btn btn-sm"
+                            style="color: #ef4444; border-color: rgba(239,68,68,0.3);">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</main>
+</body>
+</html>

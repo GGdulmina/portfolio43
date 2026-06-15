@@ -60,6 +60,8 @@ public class ProjectService {
         existing.setGithubUrl(updatedProject.getGithubUrl());
         existing.setLiveUrl(updatedProject.getLiveUrl());
         existing.setFeatured(updatedProject.isFeatured());
+        existing.setCertificateName(updatedProject.getCertificateName());
+        existing.setCertificateUrl(updatedProject.getCertificateUrl());
 
         return projectRepository.save(existing);
     }

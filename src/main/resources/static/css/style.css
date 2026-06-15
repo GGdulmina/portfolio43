@@ -731,57 +731,583 @@ p:last-child { margin-bottom: 0; }
 }
 
 /* --- 12. SKILLS SECTION ------------------------------------- */
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-  gap: var(--sp-sm);
-  padding: var(--sp-md) var(--sp-lg);
+
+.skills-billboard {
+  overflow: hidden;
+  width: 100%;
+  padding: var(--sp-md) 0;
+  position: relative;
 }
 
-.skill-item {
+/* moving belt */
+.skill-track {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  animation: scrollSkills 35s linear infinite;
+}
+
+/* each badge */
+.skill-badge {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(8px);
+  white-space: nowrap;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  transition: 0.3s;
+}
+
+/* scanning light effect */
+.skill-badge::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(0, 255, 180, 0.15),
+    transparent
+  );
+  animation: scan 2.5s infinite;
+}
+
+@keyframes scan {
+  0% { left: -100%; }
+  100% { left: 200%; }
+}
+
+/* hover glow */
+.skill-badge:hover {
+  transform: scale(1.1);
+  border-color: var(--accent);
+  box-shadow: var(--glow-sm);
+  color: var(--accent);
+}
+
+/* icon style */
+.skill-badge .icon {
+  font-size: 1rem;
+}
+
+/* infinite loop */
+@keyframes scrollSkills {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* What I do */
+.focus-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.focus-card {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.02);
+  box-shadow: var(--glow-sm);
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* subtle scan line effect */
+.focus-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.6;
+  transition: left 0.6s ease;
+}
+
+.focus-card:hover::before {
+  left: 100%;
+}
+
+.focus-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255,255,255,0.25);
+  background: var(--accent-soft);
+}
+
+/* Title (HUD label style) */
+.focus-title {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+/* Body text */
+.focus-text {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+/* Skills */
+.skill-module {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  padding: var(--sp-sm);
+  gap: 18px;
+}
+
+/* Each category block */
+.skill-group {
+  padding: 16px;
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  text-align: center;
-  transition: all var(--transition);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.02);
+  box-shadow: var(--glow-sm);
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* subtle scan line */
+.skill-group::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.5;
+  transition: left 0.7s ease;
+}
+
+.skill-group:hover::before {
+  left: 100%;
+}
+
+.skill-group:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255,255,255,0.25);
+  background: var(--accent-soft);
+}
+
+/* Category title */
+.skill-group-title {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+  opacity: 0.9;
+}
+
+/* Tag container */
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Individual skill pill */
+.skill-tag {
+  font-size: 0.75rem;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  background: rgba(255,255,255,0.02);
+  transition: all 0.2s ease;
   cursor: default;
 }
 
-.skill-item:hover {
+.skill-tag:hover {
+  border-color: var(--accent);
+  color: var(--text);
+  box-shadow: var(--glow-sm);
+  transform: scale(1.05);
+}
+
+/* Philosophy Styles */
+.philosophy-card {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.02);
+  box-shadow: var(--glow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Each row becomes a “system log entry” style block */
+.philosophy-row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 18px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.25s ease;
+}
+
+.philosophy-row:last-child {
+  border-bottom: none;
+}
+
+.philosophy-row:hover {
+  transform: translateX(4px);
+}
+
+/* Left label (LEARN / BUILD etc) */
+.philosophy-label {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  opacity: 0.9;
+  text-transform: uppercase;
+  position: relative;
+}
+
+/* optional HUD-style indicator line */
+.philosophy-label::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 4px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: var(--glow-sm);
+}
+
+/* Right content */
+.philosophy-text {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+/* subtle emphasis */
+.philosophy-text strong {
+  color: var(--text);
+}
+
+/* Certificates & Labs Dashboard */
+.cert-grid, .lab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--sp-md);
+  margin-top: var(--sp-md);
+}
+
+.cert-card-wrapper, .lab-card-wrapper {
+  display: flex;
+  height: 100%;
+}
+
+.cert-card, .lab-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--sp-md);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: all var(--transition);
+  position: relative;
+}
+
+.cert-card.clickable:hover, .lab-card.clickable:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--accent);
+  box-shadow: var(--glow-sm);
+  transform: translateY(-2px);
+}
+
+.cert-header, .lab-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--sp-sm);
+}
+
+.cert-issuer, .lab-name {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.cert-badge, .lab-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.status-acquired .cert-badge {
+  color: var(--success);
+  border-color: rgba(68, 255, 136, 0.3);
+  background: rgba(68, 255, 136, 0.05);
+}
+
+.status-pending .cert-badge {
+  color: #ffaa00;
+  border-color: rgba(255, 170, 0, 0.3);
+  background: rgba(255, 170, 0, 0.05);
+}
+
+.lab-badge {
+  color: var(--accent);
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.cert-title {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--sp-md);
+  flex-grow: 1;
+}
+
+.cert-verify-label, .lab-profile-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: var(--sp-sm);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.cert-verify-label .arrow, .lab-profile-label .arrow {
+  transition: transform var(--transition);
+}
+
+.cert-card:hover .arrow, .lab-card:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* Lab details specific */
+.lab-platform-info {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-sm);
+}
+
+.lab-icon {
+  font-size: 1.2rem;
+}
+
+.lab-progress-section {
+  margin-bottom: var(--sp-md);
+}
+
+.lab-progress-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  letter-spacing: 0.05em;
+  margin-bottom: var(--sp-xs);
+}
+
+.lab-progress-value {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* Section divider */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border) 10%, var(--border) 90%, transparent);
+  margin: var(--sp-xl) 0;
+}
+
+/* Quick Profile */
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+/* Card */
+.meta-card {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.02);
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* subtle scan line */
+.meta-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.4;
+  transition: left 0.6s ease;
+}
+
+.meta-card:hover::before {
+  left: 100%;
+}
+
+.meta-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255,255,255,0.25);
+  background: var(--accent-soft);
+}
+
+/* Label (small system tag style) */
+.meta-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+/* Value */
+.meta-value {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* highlight status */
+.meta-success {
+  color: var(--success);
+  font-weight: 500;
+}
+
+.contact-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+
+  background: rgba(255,255,255,0.02);
+
+  text-decoration: none;
+  transition: all 0.25s ease;
+
+  position: relative;
+  overflow: hidden;
+}
+
+/* scanner line */
+.contact-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+
+  width: 100%;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--accent),
+    transparent
+  );
+
+  opacity: 0.5;
+  transition: left 0.7s ease;
+}
+
+.contact-card:hover::before {
+  left: 100%;
+}
+
+.contact-card:hover {
+  transform: translateX(6px);
   border-color: rgba(255,255,255,0.25);
   background: var(--accent-soft);
   box-shadow: var(--glow-sm);
 }
 
-.skill-name {
-  font-size: 0.7rem;
+.contact-icon {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: rgba(255,255,255,0.04);
+
+  color: var(--accent);
+  font-size: 1.2rem;
+
+  flex-shrink: 0;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 4px;
+}
+
+.contact-value {
+  font-size: 0.85rem;
   color: var(--text-muted);
-  letter-spacing: 0.06em;
-}
-
-.skill-level {
-  width: 100%;
-  height: 2px;
-  background: var(--border-light);
-  border-radius: 1px;
-  overflow: hidden;
-}
-
-.skill-level-fill {
-  height: 100%;
-  background: var(--accent);
-  box-shadow: var(--glow-sm);
-  /* Animated fill on page load */
-  animation: fillBar 1.2s ease forwards;
-  transform-origin: left center;
-}
-
-@keyframes fillBar {
-  from { width: 0 !important; }
+  word-break: break-word;
 }
 
 /* --- 13. CONTACT FORM --------------------------------------- */

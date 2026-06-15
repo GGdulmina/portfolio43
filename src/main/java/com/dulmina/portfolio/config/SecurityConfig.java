@@ -21,7 +21,7 @@ public class SecurityConfig {
         http
             .authorizeHttpRequests(auth -> auth
                 // PUBLIC routes — anyone can access
-                .requestMatchers("/", "/about", "/projects", "/contact").permitAll()
+                .requestMatchers("/", "/about", "/projects", "/contact", "/error", "/favicon.ico").permitAll()
                 .requestMatchers("/css/**", "/js/**", "/images/**", "/files/**").permitAll()
                 .requestMatchers("/api/projects/**").permitAll()
                 .requestMatchers("/h2-console/**").permitAll()

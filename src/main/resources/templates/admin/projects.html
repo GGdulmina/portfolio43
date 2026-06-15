@@ -9,8 +9,13 @@
 
 <nav style="padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border);">
     <a th:href="@{/admin/dashboard}" style="font-family: var(--font-display); font-size: 0.95rem; text-decoration: none;">[D43.deb] Admin</a>
-    <div style="display: flex; gap: 12px;">
-        <a th:href="@{/admin/messages}" class="btn btn-sm">Messages</a>
+    <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+        <a th:href="@{/admin/projects}" class="btn btn-sm" style="border-color: var(--accent);">Projects</a>
+        <a th:href="@{/admin/academics}" class="btn btn-sm">Academics</a>
+        <a th:href="@{/admin/experiences}" class="btn btn-sm">Experience</a>
+        <a th:href="@{/admin/skills}" class="btn btn-sm">Skills</a>
+        <a th:href="@{/admin/certificates}" class="btn btn-sm">Certificates</a>
+        <a th:href="@{/admin/lab-platforms}" class="btn btn-sm">Labs</a>
         <a th:href="@{/}" class="btn btn-sm">View Portfolio</a>
         <form th:action="@{/logout}" method="post" style="margin: 0;">
             <button type="submit" class="btn btn-sm">Logout</button>

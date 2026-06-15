@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Experience | Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="page-wrapper">
+
+<nav style="padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border);">
+    <a th:href="@{/admin/dashboard}" style="font-family: var(--font-display); font-size: 0.95rem; text-decoration: none;">[D43.deb] Admin</a>
+    <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+        <a th:href="@{/admin/projects}" class="btn btn-sm">Projects</a>
+        <a th:href="@{/admin/academics}" class="btn btn-sm">Academics</a>
+        <a th:href="@{/admin/experiences}" class="btn btn-sm" style="border-color: var(--accent);">Experience</a>
+        <a th:href="@{/admin/skills}" class="btn btn-sm">Skills</a>
+        <a th:href="@{/admin/certificates}" class="btn btn-sm">Certificates</a>
+        <a th:href="@{/admin/lab-platforms}" class="btn btn-sm">Labs</a>
+        <a th:href="@{/}" class="btn btn-sm">View Portfolio</a>
+        <form th:action="@{/logout}" method="post" style="margin: 0;">
+            <button type="submit" class="btn btn-sm">Logout</button>
+        </form>
+    </div>
+</nav>
+
+<main style="max-width: 900px; margin: 40px auto; padding: 0 24px;">
+
+    <div th:if="${successMessage}" class="success-alert"
+         style="background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); color: #22c55e; padding: 10px 14px; border-radius: 6px; margin-bottom: 20px;"
+         th:text="${successMessage}"></div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+        <h1 style="font-family: var(--font-display); font-size: 1.5rem;">Work Experience</h1>
+        <a th:href="@{/admin/experiences/new}" class="btn btn-primary btn-sm">+ Add Experience</a>
+    </div>
+
+    <div th:if="${#lists.isEmpty(experiences)}" class="card">
+        <div class="card-body" style="color: var(--text-dim);">No work experience yet. Add your first one.</div>
+    </div>
+
+    <div th:each="experience : ${experiences}" class="card" style="margin-bottom: 12px;">
+        <div class="card-body" style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;">
+            <div style="flex: 1;">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px;">
+                    <span style="font-size: 0.95rem; font-weight: 500;" th:text="${experience.role}">Role</span>
+                    <span style="font-size: 0.75rem; color: var(--accent); font-family: var(--font-mono);"
+                          th:text="${experience.duration}">Duration</span>
+                </div>
+                <p style="font-size: 0.8rem; color: var(--text-dim); margin-bottom: 6px;"
+                   th:text="${experience.company}">Company</p>
+                <p style="font-size: 0.82rem; color: var(--text-secondary);"
+                   th:text="${experience.description}"></p>
+            </div>
+            <div style="display: flex; gap: 8px; flex-shrink: 0;">
+                <a th:href="@{/admin/experiences/edit/{id}(id=${experience.id})}"
+                   class="btn btn-sm">Edit</a>
+                <form th:action="@{/admin/experiences/delete/{id}(id=${experience.id})}"
+                      method="post" style="margin: 0;"
+                      onsubmit="return confirm('Delete this experience? This cannot be undone.');">
+                    <button type="submit" class="btn btn-sm"
+                            style="color: #ef4444; border-color: rgba(239,68,68,0.3);">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</main>
+</body>
+</html>

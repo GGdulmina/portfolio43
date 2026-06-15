@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${pageTitle + ' | Admin'}">Certificate Form | Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="page-wrapper">
+
+<nav style="padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border);">
+    <a th:href="@{/admin/dashboard}" style="font-family: var(--font-display); font-size: 0.95rem; text-decoration: none;">[D43.deb] Admin</a>
+    <a th:href="@{/admin/certificates}" class="btn btn-sm">← Back to Certificates</a>
+</nav>
+
+<main style="max-width: 640px; margin: 40px auto; padding: 0 24px;">
+
+    <h1 style="font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 24px;"
+        th:text="${pageTitle}">Form</h1>
+
+    <form th:action="${formAction}" th:object="${certificate}" method="post" class="card">
+        <div class="card-body" style="display: flex; flex-direction: column; gap: 16px;">
+
+            <div class="form-group">
+                <label class="form-label" for="title">Certificate Title <span style="color: #ef4444;">*</span></label>
+                <input type="text" id="title" th:field="*{title}"
+                       class="form-input" placeholder="e.g. Introduction to Cybersecurity">
+                <p th:if="${#fields.hasErrors('title')}" th:errors="*{title}"
+                   style="color: #ef4444; font-size: 0.78rem; margin-top: 4px;"></p>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="issuer">Issuer Platform <span style="color: #ef4444;">*</span></label>
+                <input type="text" id="issuer" th:field="*{issuer}"
+                       class="form-input" placeholder="e.g. TryHackMe, Cisco, Coursera, HackTheBox">
+                <p th:if="${#fields.hasErrors('issuer')}" th:errors="*{issuer}"
+                   style="color: #ef4444; font-size: 0.78rem; margin-top: 4px;"></p>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="status">Status <span style="color: #ef4444;">*</span></label>
+                <select id="status" th:field="*{status}" class="form-input" style="background-color: var(--bg-primary); color: var(--text-primary); border: 1px solid var(--border); padding: 8px 12px; border-radius: var(--radius-sm); font-size: 0.875rem;">
+                    <option value="AQUIRED">Aquired (Completed / Verified)</option>
+                    <option value="PENDING">Pending (In Progress)</option>
+                </select>
+                <p th:if="${#fields.hasErrors('status')}" th:errors="*{status}"
+                   style="color: #ef4444; font-size: 0.78rem; margin-top: 4px;"></p>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="verificationUrl">Verification Link / PDF URL</label>
+                <input type="url" id="verificationUrl" th:field="*{verificationUrl}"
+                       class="form-input" placeholder="https://example.com/verify/credential">
+                <p style="font-size: 0.75rem; color: var(--text-dim); margin-top: 4px;">
+                    Link to the credential verification page, badge (e.g. Credly), public profile, or PDF document.
+                </p>
+                <p th:if="${#fields.hasErrors('verificationUrl')}" th:errors="*{verificationUrl}"
+                   style="color: #ef4444; font-size: 0.78rem; margin-top: 4px;"></p>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top: 8px;">Save Certificate</button>
+        </div>
+    </form>
+
+</main>
+</body>
+</html>

@@ -264,6 +264,12 @@
                  target="_blank"
                  rel="noopener noreferrer"
                  class="project-link">Live</a>
+              <a th:href="${project.certificateUrl}"
+                 th:if="${project.certificateUrl != null and !project.certificateUrl.isEmpty()}"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="project-link"
+                 th:text="${project.certificateName != null and !project.certificateName.isEmpty() ? project.certificateName : 'Certificate'}">Certificate</a>
             </div>
           </div>
 
@@ -276,36 +282,22 @@
           <h2 class="section-title">Experience</h2>
           <a th:href="@{/projects#experience}" class="section-action">Full history &rarr;</a>
         </div>
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="timeline-dot">
-              <div class="timeline-dot-circle"></div>
-              <div class="timeline-dot-line"></div>
-            </div>
-            <div class="timeline-body">
-              <p class="timeline-role">IT Lab Assistant</p>
-              <p class="timeline-company">SLIATE (Sri Lanka Institute of Advanced Technological Education) · Part-time</p>
-              <p class="timeline-date">2024 – PRESENT · BADULLA, SRI LANKA</p>
-              <p class="timeline-desc">
-                Maintaining and supporting 30+ computer systems in an academic lab environment.
-                System availability, hardware/software troubleshooting, and basic network support.
-              </p>
-            </div>
-          </div>
+        
+        <div th:if="${#lists.isEmpty(experiences)}" class="card-body" style="color: var(--text-dim); text-align: center;">
+          No work experience added yet.
+        </div>
 
-          <div class="timeline-item">
+        <div class="timeline" th:if="${!#lists.isEmpty(experiences)}">
+          <div th:each="experience : ${experiences}" class="timeline-item">
             <div class="timeline-dot">
               <div class="timeline-dot-circle"></div>
               <div class="timeline-dot-line"></div>
             </div>
             <div class="timeline-body">
-              <p class="timeline-role">Cybersecurity Trainee</p>
-              <p class="timeline-company">TryHackMe & Hack The Box · Self-directed</p>
-              <p class="timeline-date">2025 – PRESENT</p>
-              <p class="timeline-desc">
-                Structured labs in penetration testing, vulnerability assessment, privilege escalation, 
-                and digital forensics. Completed OverTheWire Bandit wargame series.
-              </p>
+              <p class="timeline-role" th:text="${experience.role}">Role</p>
+              <p class="timeline-company" th:text="${experience.company}">Company</p>
+              <p class="timeline-date" th:text="${experience.duration}">Duration</p>
+              <p class="timeline-desc" th:text="${experience.description}">Description</p>
             </div>
           </div>
         </div>
@@ -319,7 +311,7 @@
   <!-- =================== FOOTER ========================= -->
   <footer class="footer">
     <div class="footer-inner">
-      <p class="footer-text">&copy; 2026 Dulmina Hasith · Badulla, Sri Lanka · Built with Spring Boot.</p>
+      <p class="footer-text">&copy; 2026 Dulmina Hasith · Badulla, Sri Lanka · Built with Spring Boot.<i class="devicon-spring-original colored"></i></p>
       <div class="footer-links">
         <a th:href="@{/}" class="footer-link">Home</a>
         <a th:href="@{/about}" class="footer-link">About</a>

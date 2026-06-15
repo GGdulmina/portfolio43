@@ -29,6 +29,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact | Dulmina Hasith</title>
   <link rel="stylesheet" th:href="@{/css/style.css}">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 </head>
 
 <body class="page-wrapper">
@@ -63,14 +64,13 @@
         <div class="card-body">
 
           <!--
-            FORM BINDING:
-            th:object="${contactForm}" tells Thymeleaf this form
-            is bound to the ContactForm DTO object.
-            Every th:field inside uses *{} (shorthand for ${contactForm.field})
+            FORM SUBMISSION:
+            This form now uses GET method to send emails via a mailto link,
+            as the server-side messaging system was removed.
           -->
-          <form th:action="@{/contact}"
-                th:object="${contactForm}"
-                method="post"
+          <form action="mailto:dulminahasith43@gmail.com"
+                method="get"
+                id="contact-email-form"
                 novalidate>
 
             <!-- Name field -->
@@ -78,17 +78,11 @@
               <label for="name" class="form-label">Full Name</label>
               <input type="text"
                      id="name"
-                     th:field="*{name}"
-                     th:class="${#fields.hasErrors('name')} ? 'form-input error' : 'form-input'"
+                     name="name"
+                     class="form-input"
                      placeholder="Your name"
+                     required
                      autocomplete="name">
-              <!--
-                th:errors="*{name}" renders the @NotBlank message from ContactForm.java
-                Only shown when Spring validation fails for this field.
-              -->
-              <span class="field-error"
-                    th:if="${#fields.hasErrors('name')}"
-                    th:errors="*{name}">Name error</span>
             </div>
 
             <!-- Email field -->
@@ -96,13 +90,11 @@
               <label for="email" class="form-label">Email Address</label>
               <input type="email"
                      id="email"
-                     th:field="*{email}"
-                     th:class="${#fields.hasErrors('email')} ? 'form-input error' : 'form-input'"
+                     name="email"
+                     class="form-input"
                      placeholder="your@email.com"
+                     required
                      autocomplete="email">
-              <span class="field-error"
-                    th:if="${#fields.hasErrors('email')}"
-                    th:errors="*{email}">Email error</span>
             </div>
 
             <!-- Subject field -->
@@ -110,29 +102,25 @@
               <label for="subject" class="form-label">Subject</label>
               <input type="text"
                      id="subject"
-                     th:field="*{subject}"
-                     th:class="${#fields.hasErrors('subject')} ? 'form-input error' : 'form-input'"
-                     placeholder="What's this about?">
-              <span class="field-error"
-                    th:if="${#fields.hasErrors('subject')}"
-                    th:errors="*{subject}">Subject error</span>
+                     name="subject"
+                     class="form-input"
+                     placeholder="What's this about?"
+                     required>
             </div>
 
             <!-- Message field -->
             <div class="form-group">
               <label for="message" class="form-label">Message</label>
               <textarea id="message"
-                        th:field="*{message}"
-                        th:class="${#fields.hasErrors('message')} ? 'form-textarea error' : 'form-textarea'"
+                        name="message"
+                        class="form-textarea form-input"
                         placeholder="Tell me what's on your mind..."
-                        rows="5"></textarea>
-              <span class="field-error"
-                    th:if="${#fields.hasErrors('message')}"
-                    th:errors="*{message}">Message error</span>
+                        rows="5"
+                        required></textarea>
             </div>
 
             <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
-              Send Message &rarr;
+              Send Email &rarr;
             </button>
 
           </form>
@@ -180,7 +168,7 @@
 
               <div class="contact-info-item">
                 <span class="contact-info-label">Response time</span>
-                <div class="contact-info-value">Usually within 24 hours</div>
+                <div class="contact-info-value">Usually within 17 hours</div>
               </div>
 
             </div>
@@ -200,7 +188,7 @@
                    target="_blank"
                    rel="noopener noreferrer"
                    class="social-link">
-                  <span style="font-size: 1rem;">&#9679;</span>
+                   <i class="devicon-github-original"></i>
                   <div>
                     <p style="font-size: 0.8rem; margin-bottom: 0;">GitHub</p>
                     <p style="font-size: 0.7rem; color: var(--text-dim);">github.com/GGdulmina</p>
@@ -212,7 +200,7 @@
                    target="_blank"
                    rel="noopener noreferrer"
                    class="social-link">
-                  <span style="font-size: 0.85rem; color: #5ba4d4; font-weight: 600;">in</span>
+                   <i class="devicon-linkedin-plain colored"></i>
                   <div>
                     <p style="font-size: 0.8rem; margin-bottom: 0;">LinkedIn</p>
                     <p style="font-size: 0.7rem; color: var(--text-dim);">linkedin.com/in/dulmina-hasith-346b28357</p>
@@ -225,10 +213,7 @@
                   rel="noopener noreferrer"
                   class="social-link"
                   style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
-                  <!-- Facebook SVG Icon -->
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1.25rem" height="1.25rem" fill="#1877F2" aria-hidden="true">
-                      <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                    </svg>
+                    <i class="devicon-facebook-plain colored"></i>
                   <div>
                     <p style="font-size: 0.8rem; margin: 0;">facebook</p>
                     <p style="font-size: 0.7rem; margin: 0; color: var(--text-dim);">CyberPoddaSL</p>
@@ -270,7 +255,7 @@
 
   <footer class="footer">
     <div class="footer-inner">
-      <p class="footer-text">&copy; 2026 Dulmina Hasith · Badulla, Sri Lanka · Built with Spring Boot.</p>
+      <p class="footer-text">&copy; 2026 Dulmina Hasith · Badulla, Sri Lanka · Built with Spring Boot.<i class="devicon-spring-original colored"></i></p>
       <div class="footer-links">
         <a th:href="@{/}" class="footer-link">Home</a>
         <a th:href="@{/about}" class="footer-link">About</a>

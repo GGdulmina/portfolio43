@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${pageTitle + ' | Admin'}">Experience Form | Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="page-wrapper">
+
+<nav style="padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border);">
+    <a th:href="@{/admin/dashboard}" style="font-family: var(--font-display); font-size: 0.95rem; text-decoration: none;">[D43.deb] Admin</a>
+    <a th:href="@{/admin/experiences}" class="btn btn-sm">← Back to Experiences</a>
+</nav>
+
+<main style="max-width: 640px; margin: 40px auto; padding: 0 24px;">
+
+    <h1 style="font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 24px;"
+        th:text="${pageTitle}">Form</h1>
+
+    <form th:action="${formAction}" th:object="${experience}" method="post" class="card">
+        <div class="card-body" style="display: flex; flex-direction: column; gap: 16px;">
+
+            <div class="form-group">
+                <label class="form-label" for="role">Role / Job Title <span style="color: #ef4444;">*</span></label>
+                <input type="text" id="role" th:field="*{role}"
+                       class="form-input" placeholder="e.g. Cybersecurity Intern">
+                <p th:if="${#fields.hasErrors('role')}" th:errors="*{role}"
+                   style="color: #ef4444; font-size: 0.78rem; margin-top: 4px;"></p>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="company">Company / Organization <span style="color: #ef4444;">*</span></label>
+                <input type="text" id="company" th:field="*{company}"
+                       class="form-input" placeholder="e.g. Personal Projects, TryHackMe">
+                <p th:if="${#fields.hasErrors('company')}" th:errors="*{company}"
+                   style="color: #ef4444; font-size: 0.78rem; margin-top: 4px;"></p>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="duration">Duration <span style="color: #ef4444;">*</span></label>
+                <input type="text" id="duration" th:field="*{duration}"
+                       class="form-input" placeholder="e.g. 2024 – PRESENT">
+                <p th:if="${#fields.hasErrors('duration')}" th:errors="*{duration}"
+                   style="color: #ef4444; font-size: 0.78rem; margin-top: 4px;"></p>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="description">Description <span style="color: #ef4444;">*</span></label>
+                <textarea id="description" th:field="*{description}"
+                          class="form-input form-textarea" rows="5"
+                          placeholder="Describe your achievements and key responsibilities..."></textarea>
+                <p th:if="${#fields.hasErrors('description')}" th:errors="*{description}"
+                   style="color: #ef4444; font-size: 0.78rem; margin-top: 4px;"></p>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top: 8px;">Save Experience</button>
+        </div>
+    </form>
+
+</main>
+</body>
+</html>

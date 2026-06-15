@@ -147,10 +147,37 @@ document.addEventListener('DOMContentLoaded', () => {
         }).catch(() => {
           // If clipboard fails, let the default mailto: behavior run
           window.location.href = link.href;
-        });
-      }
-      // If no Clipboard API, default mailto: behavior runs normally
-    });
   });
+
+  // ============================================================
+  // 5. CONTACT FORM MAILTO SUBMISSION (GET METHOD)
+  // ============================================================
+  const contactForm = document.getElementById('contact-email-form');
+  if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const nameVal = document.getElementById('name').value.trim();
+      const emailVal = document.getElementById('email').value.trim();
+      const subjectVal = document.getElementById('subject').value.trim();
+      const messageVal = document.getElementById('message').value.trim();
+
+      if (!nameVal || !emailVal || !subjectVal || !messageVal) {
+        alert('Please fill out all fields.');
+        return;
+      }
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(emailVal)) {
+        alert('Please enter a valid email address.');
+        return;
+      }
+
+      const body = `Name: ${nameVal}\nEmail: ${emailVal}\n\nMessage:\n${messageVal}`;
+      const mailtoUrl = `mailto:dulminahasith43@gmail.com?subject=${encodeURIComponent(subjectVal)}&body=${encodeURIComponent(body)}`;
+
+      window.location.href = mailtoUrl;
+    });
+  }
 
 });

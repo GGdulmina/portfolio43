@@ -19,6 +19,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About | Dulmina Hasith</title>
   <link rel="stylesheet" th:href="@{/css/style.css}">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 </head>
 
 <body class="page-wrapper">
@@ -28,27 +29,22 @@
   <main class="layout-single">
 
     <!-- ===== HERO INTRO ================================== -->
-    <div class="about-intro fade-in">
-      <div>
-        <h1 class="about-headline">ABOUT<br>ME_</h1>
-        <p class="about-sub">
-          I'm Dulmina Hasith — a cybersecurity enthusiast from Badulla, Sri Lanka.
-          I focus on penetration testing, CTF exploitation, and building security automation tools.
-          I believe in understanding how systems break before claiming to know how to defend them.
-        </p>
-        <p class="about-sub" style="margin-top: 16px;">
-          When I'm not solving CTF challenges on OverTheWire or TryHackMe, I'm building Python-based 
-          security tools, documenting real exploit workflows, and exploring the intersection of AI 
-          and cybersecurity — anomaly detection, threat analysis, and automation.
-        </p>
-        <div class="flex gap-sm flex-wrap" style="margin-top: 24px;">
+      <div class="about-intro fade-in">
+        <div>
+          <h1 class="about-headline">ABOUT<br>ME_</h1>
+          <p class="about-sub">
+            I'm Dulmina Hasith — a cybersecurity enthusiast from Badulla, Sri Lanka.
+            I focus on penetration testing, CTF exploitation, and building security automation tools.
+            I believe in understanding how systems break before claiming to know how to defend them.
+          </p>
+          <p class="about-sub" style="margin-top: 16px;">
+            When I'm not solving CTF challenges on OverTheWire or TryHackMe, I'm building Python-based 
+            security tools, documenting real exploit workflows, and exploring the intersection of AI 
+            and cybersecurity — anomaly detection, threat analysis, and automation.
+          </p>
+          <div class="flex gap-sm flex-wrap" style="margin-top: 24px;">
           <a th:href="@{/projects}" class="btn btn-primary">See My Work</a>
           <a th:href="@{/contact}" class="btn">Contact Me</a>
-          <!--
-            FUTURE: Replace # with your actual CV link.
-            Put cv.pdf in src/main/resources/static/files/
-            Then use: th:href="@{/files/cv.pdf}"
-          -->
           <a th:href="@{/files/Dulmina_Hasith_CV.pdf}" class="btn" download>Download CV</a>
         </div>
       </div>
@@ -95,38 +91,31 @@
           <h2 class="section-title">What I Do</h2>
         </div>
         <div class="card-body">
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+          <div class="focus-grid">
 
-            <div style="padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-md); transition: all var(--transition);"
-                 onmouseenter="this.style.borderColor='rgba(255,255,255,0.25)'; this.style.background='var(--accent-soft)'"
-                 onmouseleave="this.style.borderColor='var(--border)'; this.style.background='transparent'">
-              <p style="font-family: var(--font-display); font-size: 1.5rem; color: var(--accent); margin-bottom: 8px;">Offense</p>
-              <p class="text-muted" style="font-size: 0.8rem; line-height: 1.7;">
-                Penetration testing methodology, CTF exploitation, enumeration, SSH privilege escalation, 
+            <div class="focus-card">
+              <div class="focus-title">OFFENSE</div>
+              <div class="focus-text">
+                Penetration testing methodology, CTF exploitation, enumeration, SSH privilege escalation,
                 vulnerability assessment in lab environments (TryHackMe, HackTheBox).
-              </p>
+              </div>
             </div>
 
-            <div style="padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-md); transition: all var(--transition);"
-                 onmouseenter="this.style.borderColor='rgba(255,255,255,0.25)'; this.style.background='var(--accent-soft)'"
-                 onmouseleave="this.style.borderColor='var(--border)'; this.style.background='transparent'">
-              <p style="font-family: var(--font-display); font-size: 1.5rem; color: var(--accent); margin-bottom: 8px;">Defense</p>
-              <p class="text-muted" style="font-size: 0.8rem; line-height: 1.7;">
-                Security monitoring, log analysis and interpretation, anomaly detection, 
+            <div class="focus-card">
+              <div class="focus-title">DEFENSE</div>
+              <div class="focus-text">
+                Security monitoring, log analysis and interpretation, anomaly detection,
                 Wazuh/Fail2Ban lab setup, building real-time intrusion detection tools.
-              </p>
+              </div>
             </div>
 
-            <div style="padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-md); transition: all var(--transition);"
-                 onmouseenter="this.style.borderColor='rgba(255,255,255,0.25)'; this.style.background='var(--accent-soft)'"
-                 onmouseleave="this.style.borderColor='var(--border)'; this.style.background='transparent'">
-              <p style="font-family: var(--font-display); font-size: 1.5rem; color: var(--accent); margin-bottom: 8px;">Automation</p>
-              <p class="text-muted" style="font-size: 0.8rem; line-height: 1.7;">
-                Python security scripting, Bash automation, Regex-based log parsing, 
-                reconnaissance workflow scripting, Flask API prototyping for security tools.
-              </p>
+            <div class="focus-card">
+              <div class="focus-title">AUTOMATION</div>
+              <div class="focus-text">
+                Python security scripting, Bash automation, regex-based log parsing,
+                reconnaissance workflows, Flask API prototyping for security tools.
+              </div>
             </div>
-
           </div>
         </div>
       </div>
@@ -136,49 +125,18 @@
         <div class="section-header">
           <h2 class="section-title">Technical Skills</h2>
         </div>
-        <div class="card-body">
+        
+        <div th:if="${#maps.isEmpty(groupedSkills)}" class="card-body" style="color: var(--text-dim); text-align: center;">
+          No skills added yet.
+        </div>
 
-          <!-- Linux & Systems -->
-          <p style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim); margin-bottom: 8px;">Linux & Systems</p>
-          <div class="flex flex-wrap gap-sm" style="margin-bottom: 20px;">
-            <span class="label">Linux CLI</span>
-            <span class="label">SSH Management</span>
-            <span class="label">Bash Scripting</span>
-            <span class="label">System Troubleshooting</span>
+        <div class="skill-module" th:if="${!#maps.isEmpty(groupedSkills)}">
+          <div th:each="entry : ${groupedSkills}" class="skill-group">
+            <div class="skill-group-title" th:text="${entry.key}">CATEGORY</div>
+            <div class="skill-tags">
+              <span th:each="skill : ${entry.value}" class="skill-tag" th:text="${skill.name}">Skill Name</span>
+            </div>
           </div>
-
-          <!-- Cybersecurity -->
-          <p style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim); margin-bottom: 8px;">Cybersecurity</p>
-          <div class="flex flex-wrap gap-sm" style="margin-bottom: 20px;">
-            <span class="label">CTF / Wargames</span>
-            <span class="label">Penetration Testing</span>
-            <span class="label">Enumeration</span>
-            <span class="label">Log Analysis</span>
-            <span class="label">Security Monitoring</span>
-          </div>
-
-          <!-- Tools -->
-          <p style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim); margin-bottom: 8px;">Tools & Platforms</p>
-          <div class="flex flex-wrap gap-sm" style="margin-bottom: 20px;">
-            <span class="label">Nmap</span>
-            <span class="label">Wireshark</span>
-            <span class="label">Wazuh</span>
-            <span class="label">Fail2Ban</span>
-            <span class="label">TryHackMe</span>
-            <span class="label">HackTheBox</span>
-            <span class="label">Git & GitHub</span>
-          </div>
-
-          <!-- Programming -->
-          <p style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim); margin-bottom: 8px;">Programming & Automation</p>
-          <div class="flex flex-wrap gap-sm">
-            <span class="label">Python</span>
-            <span class="label">Bash</span>
-            <span class="label">Flask API</span>
-            <span class="label">Regex</span>
-            <span class="label">Java</span>
-          </div>
-
         </div>
       </div>
 
@@ -187,33 +145,116 @@
         <div class="section-header">
           <h2 class="section-title">How I Work</h2>
         </div>
+        <div class="philosophy-card">
+
+          <div class="philosophy-row">
+            <div class="philosophy-label">LEARN</div>
+            <div class="philosophy-text">
+              I build tools to understand attacks, not the other way around. Every project exists because
+              it taught me something I couldn't learn from reading alone.
+            </div>
+          </div>
+
+          <div class="philosophy-row">
+            <div class="philosophy-label">DOCUMENT</div>
+            <div class="philosophy-text">
+              Writeups matter. Documenting exploits and CTF solutions forces me to truly understand what I did —
+              not just copy commands. My CTF repo exists entirely because of this principle.
+            </div>
+          </div>
+
+          <div class="philosophy-row">
+            <div class="philosophy-label">BUILD</div>
+            <div class="philosophy-text">
+              SentinelX is a working tool, not a concept. Real detection logic, real log parsing, real GUI.
+              If I can't build it, I don't understand it well enough yet.
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Certifications & Learning Labs -->
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">Certificates & Labs</h2>
+        </div>
         <div class="card-body">
-          <div class="flex flex-col gap-sm">
+          <!-- Certificates Section -->
+          <div class="sub-section-header" style="margin-bottom: var(--sp-md);">
+            <h3 class="sub-section-title" style="font-family: var(--font-display); font-size: 1.15rem; letter-spacing: 0.05em; text-transform: uppercase;">Earned Certificates</h3>
+          </div>
 
-            <div style="display: grid; grid-template-columns: 80px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border);">
-              <p style="font-family: var(--font-display); font-size: 1.3rem; color: var(--text-muted);">LEARN</p>
-              <p class="text-muted" style="font-size: 0.85rem; line-height: 1.7;">
-                I build tools to understand attacks, not the other way around. Every project exists because 
-                it taught me something I couldn't learn from reading alone.
-              </p>
+          <!-- Empty State for Certs -->
+          <div th:if="${certificates == null || #lists.isEmpty(certificates)}" class="empty-state" style="color: var(--text-muted); text-align: center; padding: var(--sp-md); border: 1px dashed var(--border); border-radius: var(--radius-md);">
+            No certificates added yet.
+          </div>
+
+          <div th:if="${certificates != null && !#lists.isEmpty(certificates)}" class="cert-grid">
+            <div th:each="cert : ${certificates}" class="cert-card-wrapper">
+              <a th:if="${cert.verificationUrl != null && !cert.verificationUrl.isEmpty()}" 
+                 th:href="${cert.verificationUrl}" 
+                 target="_blank" 
+                 rel="noopener noreferrer" 
+                 class="cert-card clickable" 
+                 th:classappend="${cert.status == 'AQUIRED' ? 'status-acquired' : 'status-pending'}">
+                 <div class="cert-header">
+                   <span class="cert-issuer" th:text="${cert.issuer}">Platform</span>
+                   <span class="cert-badge" th:text="${cert.status == 'AQUIRED' ? 'Aquired (Verified)' : 'Pending (In Progress)'}">Aquired</span>
+                 </div>
+                 <h3 class="cert-title" th:text="${cert.title}">Title</h3>
+                 <div class="cert-verify-label">
+                   Verify Credential <span class="arrow">→</span>
+                 </div>
+              </a>
+              <div th:if="${cert.verificationUrl == null || cert.verificationUrl.isEmpty()}" 
+                   class="cert-card" 
+                   th:classappend="${cert.status == 'AQUIRED' ? 'status-acquired' : 'status-pending'}">
+                 <div class="cert-header">
+                   <span class="cert-issuer" th:text="${cert.issuer}">Platform</span>
+                   <span class="cert-badge" th:text="${cert.status == 'AQUIRED' ? 'Aquired (Verified)' : 'Pending (In Progress)'}">Aquired</span>
+                 </div>
+                 <h3 class="cert-title" th:text="${cert.title}">Title</h3>
+              </div>
             </div>
+          </div>
 
-            <div style="display: grid; grid-template-columns: 80px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border);">
-              <p style="font-family: var(--font-display); font-size: 1.3rem; color: var(--text-muted);">DOCUMENT</p>
-              <p class="text-muted" style="font-size: 0.85rem; line-height: 1.7;">
-                Writeups matter. Documenting exploits and CTF solutions forces me to truly understand what I 
-                did — not just copy commands. My CTF repo exists entirely because of this principle.
-              </p>
+          <!-- Divider -->
+          <div class="section-divider"></div>
+
+          <!-- Labs Section -->
+          <div class="sub-section-header" style="margin-bottom: var(--sp-md);">
+            <h3 class="sub-section-title" style="font-family: var(--font-display); font-size: 1.15rem; letter-spacing: 0.05em; text-transform: uppercase;">Learning Labs</h3>
+          </div>
+
+          <!-- Empty State for Labs -->
+          <div th:if="${labPlatforms == null || #lists.isEmpty(labPlatforms)}" class="empty-state" style="color: var(--text-muted); text-align: center; padding: var(--sp-md); border: 1px dashed var(--border); border-radius: var(--radius-md);">
+            No learning lab profiles added yet.
+          </div>
+
+          <div th:if="${labPlatforms != null && !#lists.isEmpty(labPlatforms)}" class="lab-grid">
+            <div th:each="lab : ${labPlatforms}" class="lab-card-wrapper">
+              <a th:href="${lab.profileUrl}" 
+                 target="_blank" 
+                 rel="noopener noreferrer" 
+                 class="lab-card clickable">
+                 <div class="lab-header">
+                   <div class="lab-platform-info">
+                     <i th:if="${lab.iconClass != null && !lab.iconClass.isEmpty()}" th:class="${lab.iconClass} + ' lab-icon'"></i>
+                     <i th:if="${lab.iconClass == null || lab.iconClass.isEmpty()}" class="devicon-kalilinux-original colored lab-icon"></i>
+                     <span class="lab-name" th:text="${lab.name}">Platform</span>
+                   </div>
+                   <span class="lab-badge">Active Profile</span>
+                 </div>
+                 <div class="lab-progress-section">
+                   <div class="lab-progress-label">PROGRESS / STATUS</div>
+                   <div class="lab-progress-value" th:text="${lab.progress}">Progress Details</div>
+                 </div>
+                 <div class="lab-profile-label">
+                   View Public Profile <span class="arrow">→</span>
+                 </div>
+              </a>
             </div>
-
-            <div style="display: grid; grid-template-columns: 80px 1fr; gap: 16px; padding: 12px 0;">
-              <p style="font-family: var(--font-display); font-size: 1.3rem; color: var(--text-muted);">BUILD</p>
-              <p class="text-muted" style="font-size: 0.85rem; line-height: 1.7;">
-                SentinelX is a working tool, not a concept. Real detection logic, real log parsing, real GUI. 
-                If I can't build it, I don't understand it well enough yet.
-              </p>
-            </div>
-
           </div>
         </div>
       </div>
@@ -224,36 +265,36 @@
           <h2 class="section-title">Quick Profile</h2>
         </div>
         <div class="card-body">
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+          <div class="meta-grid">
 
-            <div style="padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-md);">
-              <p class="text-dim" style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em;">Location</p>
-              <p class="text-muted" style="font-size: 0.85rem; margin-top: 4px;">Badulla, Sri Lanka</p>
+            <div class="meta-card">
+              <div class="meta-label">LOCATION</div>
+              <div class="meta-value">Badulla, Sri Lanka</div>
             </div>
 
-            <div style="padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-md);">
-              <p class="text-dim" style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em;">Availability</p>
-              <p style="font-size: 0.85rem; margin-top: 4px; color: var(--success);">Open to opportunities</p>
+            <div class="meta-card">
+              <div class="meta-label">AVAILABILITY</div>
+              <div class="meta-value meta-success">Open to opportunities</div>
+            </div>
+            
+            <div class="meta-card">
+              <div class="meta-label">PREFERRED ROLE</div>
+              <div class="meta-value">Cybersecurity / Security Engineering</div>
             </div>
 
-            <div style="padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-md);">
-              <p class="text-dim" style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em;">Preferred Role</p>
-              <p class="text-muted" style="font-size: 0.85rem; margin-top: 4px;">Cybersecurity / Security Engineering</p>
+            <div class="meta-card">
+              <div class="meta-label">STACK</div>
+              <div class="meta-value">Python · Linux · Bash</div>
             </div>
 
-            <div style="padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-md);">
-              <p class="text-dim" style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em;">Stack</p>
-              <p class="text-muted" style="font-size: 0.85rem; margin-top: 4px;">Python · Linux · Bash</p>
+            <div class="meta-card">
+              <div class="meta-label">OS</div>
+              <div class="meta-value">Kali Linux / Fedora / SystemRescue</div>
             </div>
 
-            <div style="padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-md);">
-              <p class="text-dim" style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em;">OS</p>
-              <p class="text-muted" style="font-size: 0.85rem; margin-top: 4px;">Kali Linux / Ubuntu</p>
-            </div>
-
-            <div style="padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-md);">
-              <p class="text-dim" style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em;">Languages</p>
-              <p class="text-muted" style="font-size: 0.85rem; margin-top: 4px;">Sinhala · English</p>
+            <div class="meta-card">
+              <div class="meta-label">LANGUAGES</div>
+              <div class="meta-value">Sinhala · English</div>
             </div>
 
           </div>
@@ -266,27 +307,52 @@
           <h2 class="section-title">Find Me Online</h2>
         </div>
         <div class="card-body">
-          <div class="flex flex-col gap-sm">
-            <a href="https://github.com/GGdulmina" target="_blank" rel="noopener noreferrer"
-               class="social-link" style="border: 1px solid var(--border); border-radius: var(--radius-md);">
-              <span style="font-size: 1rem; color: var(--text-muted);">&#9679;</span>
-              <span>github.com/GGdulmina</span>
+          <div class="contact-grid">
+
+            <a href="https://github.com/GGdulmina" target="_blank" rel="noopener noreferrer" class="contact-card">
+              <div class="contact-icon">
+                <i class="devicon-github-original"></i>
+              </div>
+              
+              <div class="contact-info">
+                <div class="contact-label">GITHUB</div>
+                <div class="contact-value">github.com/GGdulmina</div>
+              </div>
             </a>
-            <a href="https://www.linkedin.com/in/dulmina-hasith-346b28357/" target="_blank" rel="noopener noreferrer"
-               class="social-link" style="border: 1px solid var(--border); border-radius: var(--radius-md);">
-              <span style="font-size: 0.85rem; color: #5ba4d4; font-weight: 600;">in</span>
-              <span>linkedin.com/in/dulmina-hasith-346b28357</span>
+
+            <a href="https://www.linkedin.com/in/dulmina-hasith-346b28357/" target="_blank" rel="noopener noreferrer" class="contact-card">
+              <div class="contact-icon">
+                <i class="devicon-linkedin-plain"></i>
+              </div>
+              
+              <div class="contact-info">
+                <div class="contact-label">LINKEDIN</div>
+                <div class="contact-value">linkedin.com/in/dulmina-hasith</div>
+              </div>
             </a>
-            <a href="mailto:dulminahasith43@gmail.com"
-               class="social-link" style="border: 1px solid var(--border); border-radius: var(--radius-md);">
-              <span style="font-size: 1rem;">&#9993;</span>
-              <span>dulminahasith43@gmail.com</span>
+
+            <a href="mailto:dulminahasith43@gmail.com" target="_blank" rel="noopener noreferrer" class="contact-card">
+              <div class="contact-icon">
+                ✉
+              </div>
+              
+              <div class="contact-info">
+                <div class="contact-label">EMAIL</div>
+                <div class="contact-value">dulminahasith43@gmail.com</div>
+              </div>
             </a>
-            <a href="https://wa.me/message/WWI65VCO4QJDL1" target="_blank" rel="noopener noreferrer"
-               class="social-link" style="border: 1px solid var(--border); border-radius: var(--radius-md);">
-              <span style="font-size: 1rem;">&#128172;</span>
-              <span>WhatsApp: +94 701 540 194</span>
+
+            <a href="https://wa.me/message/WWI65VCO4QJDL1" target="_blank" rel="noopener noreferrer" class="contact-card">
+              <div class="contact-icon">
+                ✉
+              </div>
+              
+              <div class="contact-info">
+                <div class="contact-label">WHATSAPP</div>
+                <div class="contact-value">+94 70 154 0194</div>
+              </div>
             </a>
+
           </div>
         </div>
       </div>
@@ -297,7 +363,7 @@
 
   <footer class="footer">
     <div class="footer-inner">
-      <p class="footer-text">&copy; 2026 Dulmina Hasith · Badulla, Sri Lanka · Built with Spring Boot.</p>
+      <p class="footer-text">&copy; 2026 Dulmina Hasith · Badulla, Sri Lanka · Built with Spring Boot.<i class="devicon-spring-original colored"></i></p>
       <div class="footer-links">
         <a th:href="@{/}" class="footer-link">Home</a>
         <a th:href="@{/projects}" class="footer-link">Projects</a>

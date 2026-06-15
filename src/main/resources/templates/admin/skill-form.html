@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${pageTitle + ' | Admin'}">Skill Form | Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="page-wrapper">
+
+<nav style="padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border);">
+    <a th:href="@{/admin/dashboard}" style="font-family: var(--font-display); font-size: 0.95rem; text-decoration: none;">[D43.deb] Admin</a>
+    <a th:href="@{/admin/skills}" class="btn btn-sm">← Back to Skills</a>
+</nav>
+
+<main style="max-width: 640px; margin: 40px auto; padding: 0 24px;">
+
+    <h1 style="font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 24px;"
+        th:text="${pageTitle}">Form</h1>
+
+    <form th:action="${formAction}" th:object="${skill}" method="post" class="card">
+        <div class="card-body" style="display: flex; flex-direction: column; gap: 16px;">
+
+            <div class="form-group">
+                <label class="form-label" for="name">Skill Name <span style="color: #ef4444;">*</span></label>
+                <input type="text" id="name" th:field="*{name}"
+                       class="form-input" placeholder="e.g. Linux CLI">
+                <p th:if="${#fields.hasErrors('name')}" th:errors="*{name}"
+                   style="color: #ef4444; font-size: 0.78rem; margin-top: 4px;"></p>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="category">Category <span style="color: #ef4444;">*</span></label>
+                <input type="text" id="category" th:field="*{category}"
+                       class="form-input" placeholder="e.g. LINUX & SYSTEMS, CYBERSECURITY, TOOLS & PLATFORMS, PROGRAMMING & AUTOMATION">
+                <p style="font-size: 0.75rem; color: var(--text-dim); margin-top: 4px;">
+                    Use categories matching the Technical Skills section: "LINUX & SYSTEMS", "CYBERSECURITY", "TOOLS & PLATFORMS", or "PROGRAMMING & AUTOMATION"
+                </p>
+                <p th:if="${#fields.hasErrors('category')}" th:errors="*{category}"
+                   style="color: #ef4444; font-size: 0.78rem; margin-top: 4px;"></p>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="iconClass">Devicon Icon Class</label>
+                <input type="text" id="iconClass" th:field="*{iconClass}"
+                       class="form-input" placeholder="e.g. devicon-linux-plain colored">
+                <p style="font-size: 0.75rem; color: var(--text-dim); margin-top: 4px;">
+                    Find Devicon classes at <a href="https://devicon.dev/" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">devicon.dev</a> (e.g. devicon-python-plain colored)
+                </p>
+                <p th:if="${#fields.hasErrors('iconClass')}" th:errors="*{iconClass}"
+                   style="color: #ef4444; font-size: 0.78rem; margin-top: 4px;"></p>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top: 8px;">Save Skill</button>
+        </div>
+    </form>
+
+</main>
+</body>
+</html>
