@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | portfolio43</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="page-wrapper">
+
+<!-- Admin nav — kept separate from public nav fragment intentionally -->
+<nav style="padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border);">
+    <span style="font-family: var(--font-display); font-size: 0.95rem;">[D43.deb] Admin</span>
+    <div style="display: flex; gap: 16px; align-items: center;">
+        <a th:href="@{/admin/projects}" class="btn btn-sm">Projects</a>
+        <a th:href="@{/admin/messages}" class="btn btn-sm">
+            Messages
+            <span th:if="${unreadMessages > 0}"
+                  th:text="'(' + ${unreadMessages} + ')'"
+                  style="color: var(--accent);"></span>
+        </a>
+        <a th:href="@{/}" class="btn btn-sm">View Portfolio</a>
+        <!-- CSRF required for logout POST -->
+        <form th:action="@{/logout}" method="post" style="margin: 0;">
+            <button type="submit" class="btn btn-sm">Logout</button>
+        </form>
+    </div>
+</nav>
+
+<main style="max-width: 900px; margin: 40px auto; padding: 0 24px;">
+
+    <!-- Flash message -->
+    <div class="error-alert" th:if="${successMessage}"
+         style="background: rgba(34,197,94,0.1); border-color: rgba(34,197,94,0.3); color: #22c55e; padding: 10px 14px; border-radius: 6px; margin-bottom: 20px;"
+         th:text="${successMessage}"></div>
+
+    <h1 style="font-family: var(--font-display); font-size: 1.8rem; margin-bottom: 4px;">Dashboard</h1>
+    <p style="color: var(--text-dim); font-size: 0.85rem; margin-bottom: 32px;">
+        Welcome back. Here's your portfolio at a glance.
+    </p>
+
+    <!-- Stats row -->
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 32px;">
+        <div class="card">
+            <div class="card-body" style="text-align: center;">
+                <p style="font-family: var(--font-display); font-size: 2rem;" th:text="${totalProjects}">0</p>
+                <p style="color: var(--text-dim); font-size: 0.8rem;">Total Projects</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-body" style="text-align: center;">
+                <p style="font-family: var(--font-display); font-size: 2rem;" th:text="${totalMessages}">0</p>
+                <p style="color: var(--text-dim); font-size: 0.8rem;">Total Messages</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-body" style="text-align: center;">
+                <p style="font-family: var(--font-display); font-size: 2rem; color: var(--accent);"
+                   th:text="${unreadMessages}">0</p>
+                <p style="color: var(--text-dim); font-size: 0.8rem;">Unread Messages</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick actions -->
+    <div class="card" style="margin-bottom: 24px;">
+        <div class="card-body">
+            <p style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim); margin-bottom: 12px;">Quick Actions</p>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <a th:href="@{/admin/projects/new}" class="btn btn-primary btn-sm">+ Add Project</a>
+                <a th:href="@{/admin/projects}" class="btn btn-sm">Manage Projects</a>
+                <a th:href="@{/admin/messages}" class="btn btn-sm">View Messages</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent messages preview -->
+    <div class="card">
+        <div class="card-body">
+            <p style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim); margin-bottom: 16px;">Recent Messages (Last 5)</p>
+            <div th:if="${#lists.isEmpty(recentMessages)}"
+                 style="color: var(--text-dim); font-size: 0.85rem;">No messages received yet.</div>
+            <div th:each="msg : ${recentMessages}"
+                 style="padding: 12px 0; border-bottom: 1px solid var(--border);">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <div>
+                        <span style="font-size: 0.85rem; font-weight: 500;" th:text="${msg.name}"></span>
+                        <span style="color: var(--text-dim); font-size: 0.8rem; margin-left: 8px;" th:text="${msg.email}"></span>
+                        <span style="color: var(--accent); font-size: 0.7rem; margin-left: 8px;"
+                              th:if="${!msg.read}">● NEW</span>
+                    </div>
+                    <span style="font-size: 0.75rem; color: var(--text-dim);"
+                          th:text="${#temporals.format(msg.receivedAt, 'dd MMM yyyy HH:mm')}"></span>
+                </div>
+                <p style="font-size: 0.8rem; color: var(--text-dim); margin-top: 4px;" th:text="${msg.subject}"></p>
+            </div>
+            <a th:href="@{/admin/messages}" class="btn btn-sm" style="margin-top: 16px;">View All Messages →</a>
+        </div>
+    </div>
+
+</main>
+</body>
+</html>

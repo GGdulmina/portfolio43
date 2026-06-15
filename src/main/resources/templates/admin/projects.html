@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Projects | Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="page-wrapper">
+
+<nav style="padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border);">
+    <a th:href="@{/admin/dashboard}" style="font-family: var(--font-display); font-size: 0.95rem; text-decoration: none;">[D43.deb] Admin</a>
+    <div style="display: flex; gap: 12px;">
+        <a th:href="@{/admin/messages}" class="btn btn-sm">Messages</a>
+        <a th:href="@{/}" class="btn btn-sm">View Portfolio</a>
+        <form th:action="@{/logout}" method="post" style="margin: 0;">
+            <button type="submit" class="btn btn-sm">Logout</button>
+        </form>
+    </div>
+</nav>
+
+<main style="max-width: 900px; margin: 40px auto; padding: 0 24px;">
+
+    <div th:if="${successMessage}" class="success-alert"
+         style="background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); color: #22c55e; padding: 10px 14px; border-radius: 6px; margin-bottom: 20px;"
+         th:text="${successMessage}"></div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+        <h1 style="font-family: var(--font-display); font-size: 1.5rem;">Projects</h1>
+        <a th:href="@{/admin/projects/new}" class="btn btn-primary btn-sm">+ Add Project</a>
+    </div>
+
+    <div th:if="${#lists.isEmpty(projects)}" class="card">
+        <div class="card-body" style="color: var(--text-dim);">No projects yet. Add your first one.</div>
+    </div>
+
+    <div th:each="project : ${projects}" class="card" style="margin-bottom: 12px;">
+        <div class="card-body" style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;">
+            <div style="flex: 1;">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px;">
+                    <span style="font-size: 0.95rem; font-weight: 500;" th:text="${project.title}"></span>
+                    <span th:if="${project.featured}"
+                          style="font-size: 0.65rem; background: var(--accent); color: var(--bg-primary); padding: 2px 6px; border-radius: 3px; font-family: var(--font-mono);">FEATURED</span>
+                </div>
+                <p style="font-size: 0.8rem; color: var(--text-dim); margin-bottom: 6px;"
+                   th:text="${project.techStack}"></p>
+                <p style="font-size: 0.82rem; color: var(--text-secondary);"
+                   th:text="${#strings.abbreviate(project.description, 120)}"></p>
+            </div>
+            <div style="display: flex; gap: 8px; flex-shrink: 0;">
+                <a th:href="@{/admin/projects/edit/{id}(id=${project.id})}"
+                   class="btn btn-sm">Edit</a>
+                <!-- DELETE: uses a POST form because HTML doesn't support DELETE method natively -->
+                <form th:action="@{/admin/projects/delete/{id}(id=${project.id})}"
+                      method="post" style="margin: 0;"
+                      onsubmit="return confirm('Delete this project? This cannot be undone.');">
+                    <button type="submit" class="btn btn-sm"
+                            style="color: #ef4444; border-color: rgba(239,68,68,0.3);">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</main>
+</body>
+</html>

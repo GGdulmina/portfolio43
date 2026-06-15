@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${pageTitle + ' | Admin'}">Project Form | Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="page-wrapper">
+
+<nav style="padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border);">
+    <a th:href="@{/admin/dashboard}" style="font-family: var(--font-display); font-size: 0.95rem; text-decoration: none;">[D43.deb] Admin</a>
+    <a th:href="@{/admin/projects}" class="btn btn-sm">← Back to Projects</a>
+</nav>
+
+<main style="max-width: 640px; margin: 40px auto; padding: 0 24px;">
+
+    <h1 style="font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 24px;"
+        th:text="${pageTitle}">Form</h1>
+
+    <!--
+      th:action="${formAction}" uses the value set by AdminController (either
+      /admin/projects/save or /admin/projects/update/{id})
+      th:object="${project}" binds form fields to the Project model object
+    -->
+    <form th:action="${formAction}" th:object="${project}" method="post" class="card">
+        <div class="card-body" style="display: flex; flex-direction: column; gap: 16px;">
+
+            <div class="form-group">
+                <label class="form-label" for="title">Title <span style="color: #ef4444;">*</span></label>
+                <input type="text" id="title" th:field="*{title}"
+                       class="form-input" placeholder="e.g. SentinelX">
+                <!-- th:errors displays validation error for this specific field -->
+                <p th:if="${#fields.hasErrors('title')}" th:errors="*{title}"
+                   style="color: #ef4444; font-size: 0.78rem; margin-top: 4px;"></p>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="description">Description <span style="color: #ef4444;">*</span></label>
+                <textarea id="description" th:field="*{description}"
+                          class="form-input form-textarea" rows="5"
+                          placeholder="Describe what this project does and why it matters..."></textarea>
+                <p th:if="${#fields.hasErrors('description')}" th:errors="*{description}"
+                   style="color: #ef4444; font-size: 0.78rem; margin-top: 4px;"></p>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="techStack">Tech Stack</label>
+                <input type="text" id="techStack" th:field="*{techStack}"
+                       class="form-input" placeholder="e.g. Python, Linux, Bash, Regex">
+                <p style="font-size: 0.75rem; color: var(--text-dim); margin-top: 4px;">
+                    Comma-separated. This is displayed as-is on the portfolio.
+                </p>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="githubUrl">GitHub URL</label>
+                <input type="url" id="githubUrl" th:field="*{githubUrl}"
+                       class="form-input" placeholder="https://github.com/GGdulmina/...">
+                <p th:if="${#fields.hasErrors('githubUrl')}" th:errors="*{githubUrl}"
+                   style="color: #ef4444; font-size: 0.78rem; margin-top: 4px;"></p>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="liveUrl">Live URL</label>
+                <input type="url" id="liveUrl" th:field="*{liveUrl}"
+                       class="form-input" placeholder="https://...">
+                <p th:if="${#fields.hasErrors('liveUrl')}" th:errors="*{liveUrl}"
+                   style="color: #ef4444; font-size: 0.78rem; margin-top: 4px;"></p>
+            </div>
+
+            <div class="form-group" style="flex-direction: row; align-items: center; gap: 8px;">
+                <input type="checkbox" id="featured" th:field="*{featured}">
+                <label class="form-label" for="featured" style="margin: 0;">Featured Project (Will show up on home page)</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top: 8px;">Save Project</button>
+        </div>
+    </form>
+
+</main>
+</body>
+</html>
