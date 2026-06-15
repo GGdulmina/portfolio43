@@ -1,6 +1,8 @@
 package com.dulmina.portfolio.controller;
 
 import com.dulmina.portfolio.model.ContactForm;
+import com.dulmina.portfolio.model.ContactMessage;
+import com.dulmina.portfolio.repository.ContactMessageRepository;
 import com.dulmina.portfolio.service.ProjectService;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
@@ -15,9 +17,12 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 public class PageController {
 
     private final ProjectService projectService;
+    private final ContactMessageRepository contactMessageRepository;
 
-    public PageController(ProjectService projectService) {
+    public PageController(ProjectService projectService,
+                          ContactMessageRepository contactMessageRepository) {
         this.projectService = projectService;
+        this.contactMessageRepository = contactMessageRepository;
     }
 
     @GetMapping("/")
@@ -60,10 +65,18 @@ public class PageController {
         if (bindingResult.hasErrors()) {
             return "contact";
         }
-        
-        // Simulating contact message storage or emailing
-        redirectAttributes.addFlashAttribute("successMessage", 
-            "Thank you, " + contactForm.getName() + "! Your message has been received successfully.");
+
+        // SAVE the message — it will now appear in the admin dashboard
+        ContactMessage message = new ContactMessage(
+            contactForm.getName(),
+            contactForm.getEmail(),
+            contactForm.getSubject(),
+            contactForm.getMessage()
+        );
+        contactMessageRepository.save(message);
+
+        redirectAttributes.addFlashAttribute("successMessage",
+            "Thank you, " + contactForm.getName() + "! Your message has been received.");
         return "redirect:/contact";
     }
 }
